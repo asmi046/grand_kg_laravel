@@ -250,6 +250,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'AUM (anti-UEFA Mafia)',
+                'img' => 'мафия',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2012,
@@ -361,6 +362,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Epi Plaza',
+                'img' => 'СЭТ',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -413,6 +415,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Fratelli',
+                'img' => 'фр',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -475,6 +478,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Kisa Cosmo',
+                'img' => 'kg',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -609,6 +613,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Snooker Club Moscow',
+                'img' => 'матрешка',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2012,
@@ -646,6 +651,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Terraminer (crypto)',
+                'img' => 'T',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2018,
@@ -672,6 +678,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'TRUST ABOVE FAME',
+                'img' => 'черный',
                 'sections' => [1, 7],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '1.1.4', '7.1.1', '7.1.2'],
                 'year_from' => 2026,
@@ -725,6 +732,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Александр Николаевич Грохотов',
+                'img' => 'круг',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2026,
@@ -825,6 +833,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Бројаниџа',
+                'img' => 'брбрбр',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2011,
@@ -860,6 +869,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Витязь ХК',
+                'img' => '11',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -992,6 +1002,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Курская Духовная Семинария',
+                'img' => 'Без имени-1',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2023,
