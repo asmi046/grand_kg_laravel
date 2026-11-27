@@ -7,9 +7,39 @@ use App\Models\AuthorSubsection;
 use App\Models\Company;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 
 class CompanySeeder extends Seeder
 {
+    /**
+     * Варианты каталога с исходными логотипами внутри public.
+     *
+     * @var array<int, string>
+     */
+    protected array $logoSourceDirectories = [
+        'tmp/autor-logo',
+        ' tmp/autor-logo',
+    ];
+
+    /**
+     * Папка внутри public-диска, куда складываются логотипы компаний.
+     */
+    protected string $logoTargetDirectory = 'autor_portfolio';
+
+    /**
+     * Список файлов-логотипов, найденных в исходном каталоге.
+     *
+     * @var array<int, string>|null
+     */
+    protected ?array $logoFiles = null;
+
+    /**
+     * Исходные файлы логотипов, привязанные к компаниям.
+     *
+     * @var array<int, string>
+     */
+    protected array $usedLogoFiles = [];
+
     public function run(): void
     {
         $sectionIds = AuthorSection::query()->pluck('id', 'number');
@@ -28,6 +58,7 @@ class CompanySeeder extends Seeder
                     'letter' => $letter,
                     'order' => $orders[$letter],
                     'url' => $data['url'] ?? null,
+                    'img' => $this->storeLogo($data['img'] ?? null),
                     'is_own_project' => $data['is_own_project'] ?? false,
                     'is_published' => true,
                     'year_from' => $data['year_from'] ?? null,
@@ -48,6 +79,113 @@ class CompanySeeder extends Seeder
         }
 
         $this->removeOutdatedCompanies($titles);
+
+        $this->warnAboutUnusedLogos();
+    }
+
+    /**
+     * Скопировать логотип компании в storage и вернуть путь к нему на public-диске.
+     */
+    protected function storeLogo(?string $name): ?string
+    {
+        if ($name === null) {
+            return null;
+        }
+
+        $source = $this->resolveLogoFile($name);
+
+        if ($source === null) {
+            $this->command?->warn('Логотип «'.$name.'» не найден в каталоге public/tmp/autor-logo');
+
+            return null;
+        }
+
+        $this->usedLogoFiles[] = $source;
+
+        $filename = preg_replace('/[^\w\-.]+/u', '_', basename($source));
+        $filename = preg_replace('/_+/', '_', $filename);
+
+        $target = $this->logoTargetDirectory.'/'.$filename;
+
+        Storage::disk('public')->put($target, file_get_contents($source));
+
+        return $target;
+    }
+
+    /**
+     * Найти исходный файл логотипа по имени без расширения.
+     */
+    protected function resolveLogoFile(string $name): ?string
+    {
+        $name = $this->normalizeLogoName($name);
+
+        foreach ($this->sourceLogoFiles() as $file) {
+            if ($this->normalizeLogoName(pathinfo($file, PATHINFO_FILENAME)) === $name) {
+                return $file;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Нормализовать имя логотипа для сравнения (регистр и юникод-форму).
+     */
+    protected function normalizeLogoName(string $name): string
+    {
+        if (class_exists(\Normalizer::class)) {
+            $name = \Normalizer::normalize($name, \Normalizer::FORM_C) ?: $name;
+        }
+
+        return mb_strtolower(trim(rtrim($name, '.'), '.'));
+    }
+
+    /**
+     * Все файлы логотипов во вложенных папках исходного каталога.
+     *
+     * @return array<int, string>
+     */
+    protected function sourceLogoFiles(): array
+    {
+        if ($this->logoFiles !== null) {
+            return $this->logoFiles;
+        }
+
+        $this->logoFiles = [];
+
+        foreach ($this->logoSourceDirectories as $relative) {
+            $root = public_path($relative);
+
+            if (! is_dir($root)) {
+                continue;
+            }
+
+            foreach (glob($root.'/*/*') ?: [] as $file) {
+                if (is_file($file)) {
+                    $this->logoFiles[] = $file;
+                }
+            }
+        }
+
+        return $this->logoFiles;
+    }
+
+    /**
+     * Предупредить о логотипах, которым не нашлось компании в исходных данных.
+     */
+    protected function warnAboutUnusedLogos(): void
+    {
+        $unused = array_values(array_diff($this->sourceLogoFiles(), $this->usedLogoFiles));
+
+        if ($unused === []) {
+            return;
+        }
+
+        $this->command?->warn('Логотипы без компании в сидере ('.count($unused).'):');
+
+        foreach ($unused as $file) {
+            $this->command?->warn(' — '.basename(dirname($file)).'/'.basename($file));
+        }
     }
 
     /**
@@ -94,6 +232,7 @@ class CompanySeeder extends Seeder
         return [
             [
                 'title' => 'AppZone',
+                'img' => 'аппзон',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -102,6 +241,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'ASG.RU',
+                'img' => 'АСГ',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -120,6 +260,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Aviasales',
+                'img' => 'aviasales',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2014,
@@ -128,6 +269,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Balloon кофейня',
+                'img' => 'ballooncoffee',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -136,6 +278,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Bargest',
+                'img' => 'bargest',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -144,6 +287,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Beatrice',
+                'img' => 'беатрис',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -152,6 +296,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Bliss SPA',
+                'img' => 'bliss spa',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -160,6 +305,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Booking.com',
+                'img' => 'букинг',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2011,
@@ -168,6 +314,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'BRIGHT магазин',
+                'img' => 'bright',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -176,6 +323,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Broom Gin',
+                'img' => 'брум',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -184,6 +332,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '"Cannoneers LifeStyle" (CLS)',
+                'img' => 'cannoneers',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2009,
@@ -194,6 +343,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'CryptoS',
+                'img' => 'криптос',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2019,
@@ -202,6 +352,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Crypto’ Stairs',
+                'img' => 'stairs',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2021,
@@ -226,6 +377,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Evervess (ex. Pepsi)',
+                'img' => 'evervess',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -234,6 +386,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'FightWear.ru',
+                'img' => 'fightwear',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2011,
@@ -242,6 +395,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'FitMap',
+                'img' => 'фитмэп',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -250,6 +404,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Forward Music',
+                'img' => 'фовардмьюзик',
                 'sections' => [1, 7],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '1.1.4', '7.1.1', '7.1.2'],
                 'year_from' => 2026,
@@ -266,6 +421,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Glen Seym Malt (GSM)',
+                'img' => 'сеймский солод',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -274,6 +430,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'GQ lounge',
+                'img' => 'cq',
                 'sections' => [2, 4, 5, 6],
                 'subsections' => ['2.1.2', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2025,
@@ -282,6 +439,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'GrayHouse',
+                'img' => 'грэй хаус',
                 'sections' => [2, 4, 5, 6],
                 'subsections' => ['2.1.2', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -290,6 +448,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Happy Iphone»',
+                'img' => 'happyphone',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2017,
@@ -298,6 +457,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Julia Molchanova beauty-lab',
+                'img' => 'jm',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -306,6 +466,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Keyt Photo',
+                'img' => 'photokeyt',
                 'sections' => [2, 4, 5, 6],
                 'subsections' => ['2.1.2', '4.1.1', '4.1.2', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -322,6 +483,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Kur Fur»',
+                'img' => 'kurfur',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2023,
@@ -330,6 +492,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Mafia Food',
+                'img' => 'мафияфуд',
                 'sections' => [2, 4, 5, 6],
                 'subsections' => ['2.1.2', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2016,
@@ -338,6 +501,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'MMA Imperia',
+                'img' => 'mma',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2012,
@@ -346,6 +510,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'My Catering',
+                'img' => 'mycatering',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -354,6 +519,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Nano Money',
+                'img' => 'наномани',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2019,
@@ -362,6 +528,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'New Smile',
+                'img' => 'newsmile',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -370,6 +537,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'ostrovok.ru',
+                'img' => 'островок',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -378,6 +546,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Panorama 360',
+                'img' => 'панорама',
                 'sections' => [2, 4, 5, 6],
                 'subsections' => ['2.1.2', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2018,
@@ -386,6 +555,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'People Wear',
+                'img' => 'pw',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2012,
@@ -394,6 +564,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Pinch & Drop',
+                'img' => 'пинч',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -402,6 +573,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Re\'forma',
+                'img' => 'реформа',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2', '6.1.3'],
                 'year_from' => 2024,
@@ -410,6 +582,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'RedBar',
+                'img' => 'redbar',
                 'sections' => [2, 4, 5, 6],
                 'subsections' => ['2.1.2', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2025,
@@ -418,6 +591,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'RiverHouse',
+                'img' => 'риверхаус',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -426,6 +600,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Sibsa',
+                'img' => 'sibsa',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -442,6 +617,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'StickerManiacs',
+                'img' => 'стикерманьяки',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2018,
@@ -452,6 +628,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'SVM',
+                'img' => 'svm',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -460,6 +637,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'TAKKO Fashion',
+                'img' => 'такко',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2', '6.1.3'],
                 'year_from' => 2010,
@@ -476,6 +654,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Terrasa',
+                'img' => 'терраса',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -484,6 +663,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'TIAR studio',
+                'img' => 'tiarstudio',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2025,
@@ -500,6 +680,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'YOTA',
+                'img' => 'йота',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2012,
@@ -508,6 +689,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Авангард ФК',
+                'img' => 'авангард',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2012,
@@ -516,6 +698,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'АвтоЛюкс',
+                'img' => 'автолюкс',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -524,6 +707,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Азбука Вкуса',
+                'img' => 'азбука вкуса',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2014,
@@ -532,6 +716,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'АК-46',
+                'img' => 'AK46',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2023,
@@ -549,6 +734,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Амор Дэ Флёр',
+                'img' => 'амор де флер',
                 'sections' => [3, 4, 5, 6],
                 'subsections' => ['3.1.1', '3.1.2', '3.1.3', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2', '6.1.3'],
                 'year_from' => 2024,
@@ -557,6 +743,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '"Арсенал Каннонира" тульский фан-шоп',
+                'img' => 'Арсенал тула',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -567,6 +754,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Арсенал ФК',
+                'img' => 'арсенал',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -575,6 +763,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Атлант ХК',
+                'img' => 'атлант',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -583,6 +772,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'АтмосферА',
+                'img' => 'атмосфера...',
                 'sections' => [2, 4, 5, 6],
                 'subsections' => ['2.1.2', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2023,
@@ -591,6 +781,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«База Мьюзик Менеджмент»',
+                'img' => 'база мюзик',
                 'sections' => [1, 7],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '1.1.4', '7.1.1', '7.1.2'],
                 'year_from' => 2026,
@@ -599,6 +790,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Белая Берёзка',
+                'img' => 'белая березка',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -607,6 +799,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'БК "Динамо" (Москва)',
+                'img' => 'динамо1',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -615,6 +808,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«БЛ!НЫ»',
+                'img' => 'блины2',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -639,6 +833,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'БУНКЕР квиз/настолка',
+                'img' => 'бункер',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2025,
@@ -647,6 +842,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Буревестник Фонд',
+                'img' => 'буревестник',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -655,6 +851,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Вам Букет',
+                'img' => 'вам букет',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2011,
@@ -671,6 +868,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '"Волшебная Комната Красоты"',
+                'img' => 'комнатакрасоты',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2026,
@@ -687,6 +885,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Восточно-Европейский Антикварный Дом',
+                'img' => 'ВЕАД',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2012,
@@ -695,6 +894,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'ВТБ-24',
+                'img' => 'вт24',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -703,6 +903,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Грузовая Империя',
+                'img' => 'грузовая империя',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2011,
@@ -719,6 +920,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Доволье»',
+                'img' => 'доволье',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2022,
@@ -727,6 +929,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'ЗАОДНО сеть магазинов',
+                'img' => 'заодно',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2014,
@@ -735,6 +938,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'зЁрнаРум',
+                'img' => 'зернарум',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2025,
@@ -743,6 +947,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'ИмпульS',
+                'img' => 'импульс',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2026,
@@ -751,6 +956,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Колыма Трэвел',
+                'img' => 'колыма',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2011,
@@ -759,6 +965,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Комплекс-Бар»',
+                'img' => 'комплекс бар',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -767,6 +974,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'КПД-1',
+                'img' => 'КПД1',
                 'sections' => [1, 6],
                 'subsections' => ['1.1.1', '1.1.2', '6.1.1', '6.1.2', '6.1.3'],
                 'year_from' => 2025,
@@ -775,6 +983,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Крипто Локатор»',
+                'img' => 'крипто локаторр',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2019,
@@ -791,6 +1000,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '"Лапти" мини-гостиница',
+                'img' => 'лапти',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -801,6 +1011,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Лента»',
+                'img' => 'лента',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2019,
@@ -809,6 +1020,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Мимоза»',
+                'img' => 'мимоза',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -817,6 +1029,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Московский Высотный Сервис',
+                'img' => 'МВС',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -826,6 +1039,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Музей Истории и Символов',
+                'img' => 'МИиС',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -844,6 +1058,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Носочечная»',
+                'img' => 'носочечная',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
@@ -852,6 +1067,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Околица',
+                'img' => 'околица',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2012,
@@ -860,6 +1076,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Постоялые Дворы',
+                'img' => 'постоялые дворы',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2010,
@@ -870,6 +1087,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Псыж»',
+                'img' => 'псыж',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2019,
@@ -878,6 +1096,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Пять Озёр»',
+                'img' => 'пять озер',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -894,6 +1113,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '"СЕРЖ" магазины',
+                'img' => 'cth;серж',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -902,6 +1122,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Серёгино»',
+                'img' => 'серегино',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2023,
@@ -910,6 +1131,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Сила Села»',
+                'img' => 'сила села',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -926,6 +1148,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Татьяна Евглевская кондитер',
+                'img' => 'кондитерская',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -934,6 +1157,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Тут Гладко»',
+                'img' => 'тут гладко',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -942,6 +1166,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'ТЦ "Золотой Вавилон"',
+                'img' => 'золотой вавилон',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2014,
@@ -950,6 +1175,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Угадай Мелодию» квиз',
+                'img' => 'угадаймелодию',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -958,6 +1184,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Франт» барбер-шоп',
+                'img' => 'фронт',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -966,6 +1193,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Хаски»',
+                'img' => 'хаски',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2024,
@@ -974,6 +1202,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«ХлебЪ»',
+                'img' => 'хлеб',
                 'sections' => [3, 4, 5, 6],
                 'subsections' => ['3.1.1', '3.1.2', '3.1.3', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2022,
@@ -982,6 +1211,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Хорошее Заведение»',
+                'img' => 'хорошее заведение',
                 'sections' => [3, 4, 5, 6],
                 'subsections' => ['3.1.1', '3.1.2', '3.1.3', '4.1.1', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -990,6 +1220,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '«Хочу и Буду»',
+                'img' => 'хочу и буду',
                 'sections' => [1, 2, 3, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '2.1.1', '3.1.1', '3.1.2', '3.1.3', '4.1.1', '4.1.2', '4.1.3', '5.1.1', '5.1.2', '6.1.1', '6.1.2'],
                 'year_from' => 2024,
@@ -998,6 +1229,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => 'Энергетик ФК',
+                'img' => 'энергетик',
                 'sections' => [1, 2, 4, 5, 6],
                 'subsections' => ['1.1.1', '1.1.2', '1.1.3', '2.1.1', '4.1.1', '4.1.3', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2013,
@@ -1006,6 +1238,7 @@ class CompanySeeder extends Seeder
             ],
             [
                 'title' => '"33 пингвина"',
+                'img' => '33пингвина',
                 'sections' => [4, 5, 6],
                 'subsections' => ['4.1.1', '5.1.1', '5.1.2', '6.1.2'],
                 'year_from' => 2025,
