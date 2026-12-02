@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             AuthorSectionSeeder::class,
             AuthorSubsectionSeeder::class,
             CompanySeeder::class,
+            LegalCaseSeeder::class,
         ]);
 
     }
