@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthorRightsController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\IndexController;
+use App\Http\Controllers\LegalCaseController;
 use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PriceOfferController;
 use App\Http\Controllers\ServiceController;
@@ -20,4 +21,6 @@ Route::get('/avtor/{section}/{subsection}', [AuthorRightsController::class, 'sub
 Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
 Route::get('/company/{company}', [CompanyController::class, 'show'])->name('company.show');
+Route::get('/cases', [LegalCaseController::class, 'index'])->name('cases.index');
+Route::get('/cases/{slug}', [LegalCaseController::class, 'show'])->name('cases.show');
 Route::get('/page/{slug}', [PageController::class, 'index'])->name('page');

@@ -12,6 +12,7 @@ use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Contracts\UI\FieldContract;
 use MoonShine\Laravel\Fields\Slug;
 use MoonShine\Laravel\Pages\Crud\FormPage;
+use MoonShine\TinyMce\Fields\TinyMce;
 use MoonShine\UI\Components\Layout\Box;
 use MoonShine\UI\Components\Layout\Flex;
 use MoonShine\UI\Components\Tabs;
@@ -93,8 +94,8 @@ final class LegalCaseFormPage extends FormPage
                                     ->options(LegalCase::TITLE_TYPES)
                                     ->default('h2')
                                     ->required(),
-                                Textarea::make('Текст (HTML)', 'text')
-                                    ->customAttributes(['rows' => 8]),
+                                TinyMce::make('Текст (HTML)', 'text')
+                                    ->locale('ru'),
                             ])
                             ->creatable()
                             ->removable()

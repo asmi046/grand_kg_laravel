@@ -34,14 +34,20 @@ class MenuSeeder extends Seeder
             ],
             [
                 'menu_name' => 'Главное меню',
-                'title' => 'Авторское право',
+                'title' => 'Кейсы',
                 'order' => 5,
+                'lnk' => '/cases',
+            ],
+            [
+                'menu_name' => 'Главное меню',
+                'title' => 'Авторское право',
+                'order' => 6,
                 'lnk' => '/avtor',
             ],
             [
                 'menu_name' => 'Главное меню',
                 'title' => 'Контакты',
-                'order' => 6,
+                'order' => 7,
                 'lnk' => '/contacts',
             ],
         ];
@@ -69,14 +75,20 @@ class MenuSeeder extends Seeder
             ],
             [
                 'menu_name' => 'Меню в подвале',
-                'title' => 'Авторское право',
+                'title' => 'Кейсы',
                 'order' => 4,
+                'lnk' => '/cases',
+            ],
+            [
+                'menu_name' => 'Меню в подвале',
+                'title' => 'Авторское право',
+                'order' => 5,
                 'lnk' => '/author',
             ],
             [
                 'menu_name' => 'Меню в подвале',
                 'title' => 'Контакты',
-                'order' => 5,
+                'order' => 6,
                 'lnk' => '/#contacts',
             ],
         ];

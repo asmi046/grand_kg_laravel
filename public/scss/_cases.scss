@@ -1,0 +1,305 @@
+@use 'vars' as *;
+
+// === Список кейсов ===
+.cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.case-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    background: $surface_color;
+    border: 1px solid $line_color;
+    border-radius: $radius_md;
+    box-shadow: $shadow;
+}
+
+.case-card-category {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--main-color);
+}
+
+.case-card-title {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.4;
+
+    a {
+        color: $black_color;
+        text-decoration: none;
+        transition: $main_transition;
+
+        &:hover {
+            color: var(--main-color);
+        }
+    }
+}
+
+.case-card-excerpt {
+    margin: 0;
+    color: $muted_color;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.case-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 0.85rem;
+    color: $muted_color;
+}
+
+.case-card-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.case-card-amount {
+    font-weight: 800;
+    color: var(--main-color);
+}
+
+.case-card-link {
+    font-weight: 700;
+    color: var(--main-color);
+    text-decoration: none;
+    transition: $main_transition;
+
+    &:hover {
+        color: var(--hover-color);
+    }
+}
+
+// === Страница кейса ===
+.case-page {
+    .container {
+        max-width: 900px;
+    }
+}
+
+.case-category {
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--main-color);
+}
+
+.case-subtitle {
+    margin: 0 0 24px;
+    font-size: 1.15rem;
+    color: $muted_color;
+    line-height: 1.6;
+}
+
+.case-passport {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: $surface_alt_color;
+    border: 1px solid $line_color;
+    border-radius: $radius_sm;
+}
+
+.case-passport-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.case-passport-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $muted_color;
+}
+
+.case-passport-value {
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.case-excerpt {
+    margin: 0 0 32px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+.case-content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    h2 {
+        margin: 0 0 14px;
+        font-size: 1.5rem;
+        line-height: 1.35;
+    }
+
+    h3 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+        line-height: 1.4;
+    }
+}
+
+.case-block-text {
+    line-height: 1.75;
+    color: $black_color;
+
+    p {
+        margin: 0 0 14px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    ul,
+    ol {
+        margin: 0 0 14px;
+        padding-left: 22px;
+
+        li {
+            margin-bottom: 8px;
+        }
+    }
+
+    blockquote {
+        margin: 0 0 14px;
+        padding: 16px 20px;
+        border-left: 3px solid var(--main-color);
+        background: var(--brand-soft);
+        border-radius: 0 $radius_sm $radius_sm 0;
+        font-style: italic;
+    }
+
+    table {
+        width: 100%;
+        margin: 0 0 14px;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+
+        th,
+        td {
+            padding: 10px 14px;
+            border: 1px solid $line_color;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: $surface_alt_color;
+            font-weight: 700;
+        }
+    }
+}
+
+.case-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 40px 0;
+}
+
+.case-result {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    background: $surface_color;
+    border: 1px solid $line_color;
+    border-radius: $radius_sm;
+    box-shadow: $shadow;
+}
+
+.case-result-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--main-color);
+}
+
+.case-result-label {
+    color: $muted_color;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.case-cta {
+    padding: 32px;
+    margin: 40px 0 24px;
+    background: $surface_alt_color;
+    border: 1px solid $line_color;
+    border-radius: $radius_md;
+
+    h2 {
+        margin: 0 0 12px;
+        font-size: 1.35rem;
+        line-height: 1.4;
+    }
+
+    p {
+        margin: 0 0 20px;
+        color: $muted_color;
+        line-height: 1.7;
+    }
+}
+
+.case-cta-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--main-color);
+    color: $surface_color;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: $border_rad;
+    box-shadow: $button_shadow;
+    transition: $main_transition;
+
+    &:hover {
+        background: var(--hover-color);
+    }
+}
+
+.case-disclaimer {
+    margin: 0;
+    font-size: 0.8rem;
+    color: $muted_color;
+    line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+    .cases-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .cases-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-passport {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
