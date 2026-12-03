@@ -16,7 +16,8 @@
         </div>
         <div class="about-section-media">
             <img src="{{ asset('img/grohotov_an.webp') }}" alt="Команда Грандъ за работой" loading="lazy" />
-            <img src="{{ asset('img/about-banner.webp') }}" alt="Офис компании Грандъ" loading="lazy" />
+            <img src="{{ asset('img/ab_1.webp') }}" alt="Специалисты компании ГрандЪ" loading="lazy" />
+            <img src="{{ asset('img/ab_2.webp') }}" alt="Эксперты компании ГрандЪ" loading="lazy" />
         </div>
     </div>
 </section>
