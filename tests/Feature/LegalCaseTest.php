@@ -3,6 +3,7 @@
 use App\Models\LegalCase;
 use Database\Seeders\LegalCaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 
 uses(RefreshDatabase::class);
 
@@ -58,4 +59,21 @@ it('is idempotent', function () {
     $this->seed(LegalCaseSeeder::class);
 
     expect(LegalCase::count())->toBe(6);
+});
+
+it('fills seo_data for every case like services do', function () {
+    $this->seed(LegalCaseSeeder::class);
+
+    $cases = LegalCase::query()->get();
+
+    foreach ($cases as $case) {
+        $seo = DB::table('seo_data')->where('url', 'cases/'.$case->slug)->first();
+
+        expect($seo)->not->toBeNull()
+            ->and($seo->seo_title)->not->toBeEmpty()
+            ->and($seo->seo_description)->not->toBeEmpty()
+            ->and($seo->page_title)->toBe($case->title)
+            ->and((int) $seo->seoable_id)->toBe($case->id)
+            ->and($seo->seoable_type)->toBe(LegalCase::class);
+    }
 });

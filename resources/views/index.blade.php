@@ -13,6 +13,7 @@
     <x-advantages />
     <x-about />
     <x-services />
+    <x-cases />
     <x-services-cta />
 @endsection
 

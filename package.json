@@ -20,7 +20,7 @@
         "seed_rep": "ssh u3727164@31.31.196.24 \"cd www/grand-kg.ru && /opt/php/8.5/bin/php artisan DB:seed\"",
         "seed_rep_one": "ssh u3727164@31.31.196.24 \"cd www/grand-kg.ru && /opt/php/8.5/bin/php artisan DB:seed ProductTagSeeder\"",
         "db_update": "npm run rollback_rep && npm run migrate_rep && npm run seed_rep",
-        "db_update_total": "ssh u3727164@31.31.196.24 \"cd www/grand-kg.ru && /opt/php/8.5/bin/php artisan migrate:refresh --seed\"",
+        "db_update_total": "ssh u3727164@31.31.196.24 \"cd www/grand-kg.ru && /opt/php/8.5/bin/php artisan migrate:fresh --seed\"",
         "optimized_rep": "ssh u3727164@31.31.196.24 \"cd www/grand-kg.ru && /opt/php/8.5/bin/php composer.phar update --optimize-autoloader --no-dev\"",
         "dump_autoload": "ssh u3727164@31.31.196.24 \"cd www/grand-kg.ru && /opt/php/8.5/bin/php composer.phar dump-autoload\"",
         "storage_link": "ssh u3727164@31.31.196.24 \"cd www/grand-kg.ru && /opt/php/8.5/bin/php artisan storage:link\"",

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\LegalCase;
+use DB;
 use Illuminate\Database\Seeder;
 
 class LegalCaseSeeder extends Seeder
@@ -12,16 +13,45 @@ class LegalCaseSeeder extends Seeder
     public function run(): void
     {
         $sortOrder = 0;
+        $now = now();
 
         foreach ($this->cases() as $data) {
+            $seo = [
+                'seo_title' => $data['seo_title'],
+                'seo_description' => $data['seo_description'],
+            ];
+            unset($data['seo_title'], $data['seo_description']);
+
             LegalCase::updateOrCreate(
                 ['slug' => $data['slug']],
                 [...$data, 'is_published' => true, 'sort_order' => ++$sortOrder * 10]
             );
+
+            $caseId = LegalCase::query()->where('slug', $data['slug'])->value('id');
+
+            DB::table('seo_data')->upsert(
+                [[
+                    'url' => 'cases/'.$data['slug'],
+                    'seo_title' => $seo['seo_title'],
+                    'seo_description' => $seo['seo_description'],
+                    'page_title' => $data['title'],
+                    'seoable_id' => $caseId,
+                    'seoable_type' => LegalCase::class,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]],
+                ['url'],
+                ['seo_title', 'seo_description', 'page_title', 'seoable_id', 'seoable_type', 'updated_at']
+            );
         }
 
-        LegalCase::query()
-            ->whereNotIn('slug', array_column($this->cases(), 'slug'))
+        $slugs = array_column($this->cases(), 'slug');
+
+        LegalCase::query()->whereNotIn('slug', $slugs)->delete();
+
+        DB::table('seo_data')
+            ->where('seoable_type', LegalCase::class)
+            ->whereNotIn('url', array_map(fn (string $slug): string => 'cases/'.$slug, $slugs))
             ->delete();
     }
 
@@ -49,6 +79,8 @@ class LegalCaseSeeder extends Seeder
     {
         return [
             'slug' => 'cargo-fire-carrier-liability',
+            'seo_title' => 'Груз сгорел в пути — взыскание убытков с перевозчика, дело А57-19709/2023',
+            'seo_description' => 'Проигрыш в первой инстанции и полный разворот на апелляции: взыскали 4,1 млн рублей убытков за сгоревший груз, доказав участие перевозчика в перевозке.',
             'category' => 'Судебная практика · Перевозка и экспедиция',
             'title' => 'Груз сгорел в пути — а перевозчик заявил, что не имел к перевозке никакого отношения',
             'subtitle' => 'Разбор дела А57-19709/2023: проигрыш в первой инстанции, полный разворот на апелляции и взыскание 4,1 млн рублей убытков в пользу доверителя',
@@ -102,6 +134,8 @@ class LegalCaseSeeder extends Seeder
     {
         return [
             'slug' => 'lease-terminated-by-unauthorized-agent',
+            'seo_title' => 'Расторжение договора аренды по доверенности без полномочий — сделки признаны ничтожными',
+            'seo_description' => 'Представитель расторг аренду 4 гектаров земли без полномочий. Кассация отменила решения двух инстанций и вернула фермеру участок и действующий договор аренды.',
             'category' => 'Судебная практика · Недействительность сделок · Земля',
             'title' => 'За два дня фермер лишился аренды 4 гектаров — по доверенности, которая таких полномочий не давала',
             'subtitle' => 'Представитель расторг договор аренды и «отдал» участок конкурирующей компании. Две инстанции отказали фермеру. Кассация отменила оба решения и признала всю цепочку сделок ничтожной',
@@ -161,6 +195,8 @@ class LegalCaseSeeder extends Seeder
     {
         return [
             'slug' => 'lease-termination-saldo-recovery',
+            'seo_title' => 'Взыскание сальдо по договорам лизинга — 4,6 млн рублей в пользу лизингополучателя',
+            'seo_description' => 'Дело А56-17504/2024: пени 0,2% в день снижены вдвое, штрафы ограничены 5 000 рублей, а сальдо 4,6 млн рублей взыскано в пользу лизингополучателя.',
             'category' => 'Судебная практика · Лизинг',
             'title' => 'Лизингодатель изъял технику и начислил штрафы на все случаи жизни. Итог — сальдо взыскано в пользу лизингополучателя',
             'subtitle' => 'Разбор дела А56-17504/2024: шесть договоров в одном производстве, ставка пени 0,2% в день снижена вдвое, штрафы ограничены 5 000 рублей, а штрафы за техсостояние исключены вовсе',
@@ -225,6 +261,8 @@ class LegalCaseSeeder extends Seeder
     {
         return [
             'slug' => 'unfair-lease-termination-clause',
+            'seo_title' => 'Несправедливое условие договора лизинга — суд пересчитал сальдо по Пленуму ВАС № 17',
+            'seo_description' => 'Дело А40-169730/2025: формула лизингодателя из Общих условий признана несправедливым условием, с лизинговой компании взыскано ещё 943 402 рубля.',
             'category' => 'Судебная практика · Лизинг',
             'title' => '«Вы подписали наши Общие условия» — не аргумент: суд признал формулу лизингодателя несправедливым договорным условием',
             'subtitle' => 'Разбор дела А40-169730/2025: после гибели Geely Monjaro лизинговая компания рассчитала сальдо по внутренней формуле и вернула клиенту 527 тысяч вместо миллиона с половиной. Суд пересчитал всё заново',
@@ -288,6 +326,8 @@ class LegalCaseSeeder extends Seeder
     {
         return [
             'slug' => 'torg-13-supply-documents',
+            'seo_title' => 'Накладные ТОРГ-13 как доказательство поставки — взыскано 3,9 млн рублей',
+            'seo_description' => 'Дело А09-11036/2020: суды трёх инстанций признали «внутренние» накладные ТОРГ-13 доказательством поставки и взыскали 3,9 млн рублей в пользу поставщика.',
             'category' => 'Судебная практика · Поставка и документооборот',
             'title' => '«Внутренняя» накладная ТОРГ-13 стала доказательством поставки на 3,9 млн. А 1,5 млн поставщик потерял на подписи постороннего человека',
             'subtitle' => 'Разбор дела А09-11036/2020: одно спорное снабжение — два зеркальных урока о первичных документах и полномочиях на приёмку товара',
@@ -346,6 +386,8 @@ class LegalCaseSeeder extends Seeder
     {
         return [
             'slug' => 'tax-dispute-gift-usn',
+            'seo_title' => 'Налоговый спор об УСН с подаренной недвижимостью — доначисления отменены без суда',
+            'seo_description' => 'ИП на УСН получил в дар недвижимость от родителей — налоговая доначислила 233 тысячи. Жалоба в МИ ФНС по ЦФО отменила решение в полном объёме.',
             'category' => 'Судебная практика · Налоговые споры',
             'title' => 'Налоговая доначислила УСН с подаренной недвижимости — вышестоящий орган отменил решение в полном объёме',
             'subtitle' => 'Дарение нежилого здания от родителей ИП на УСН: жалоба в МИ ФНС России по ЦФО без суда вернула предпринимателю 233 334 рубля',

@@ -3,6 +3,9 @@
 namespace App\Providers;
 
 use App\View\Composers\BreadcrumbsComposer;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,5 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('components.breadcrumbs.main', BreadcrumbsComposer::class);
+
+        RateLimiter::for('site', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
     }
 }

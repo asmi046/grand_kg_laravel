@@ -38,7 +38,7 @@
                                 @if ($case->result_amount)
                                     <span class="case-card-amount">{{ number_format((float) $case->result_amount, 0, ',', ' ') }} ₽</span>
                                 @endif
-                                <a class="case-card-link" href="{{ route('cases.show', $case->slug) }}">Читать разбор</a>
+                                <a class="button case-card-link" href="{{ route('cases.show', $case->slug) }}">Подробнее</a>
                             </div>
                         </article>
                     @endforeach
