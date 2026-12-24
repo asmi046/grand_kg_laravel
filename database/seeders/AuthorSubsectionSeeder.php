@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\AuthorSection;
 use App\Models\AuthorSubsection;
 use App\Services\AuthorImages;
+use Closure;
+use Illuminate\Database\QueryException;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -303,14 +305,41 @@ class AuthorSubsectionSeeder extends Seeder
             return;
         }
 
-        AuthorSubsection::query()
-            ->whereIn('author_section_id', $sectionIds)
-            ->whereNotIn('slug', $seededSlugs)
-            ->delete();
+        $this->executeWithReprepareRetry(function () use ($sectionIds, $seededSlugs): void {
+            AuthorSubsection::query()
+                ->whereIn('author_section_id', $sectionIds)
+                ->whereNotIn('slug', $seededSlugs)
+                ->delete();
 
-        DB::table('seo_data')
-            ->where('seoable_type', AuthorSubsection::class)
-            ->whereNotIn('url', array_map(fn (string $slug) => 'avtor/'.$slug, $seededSlugs))
-            ->delete();
+            DB::table('seo_data')
+                ->where('seoable_type', AuthorSubsection::class)
+                ->whereNotIn('url', array_map(fn (string $slug) => 'avtor/'.$slug, $seededSlugs))
+                ->delete();
+        });
+    }
+
+    protected function executeWithReprepareRetry(Closure $callback): void
+    {
+        try {
+            $callback();
+        } catch (QueryException $exception) {
+            if (! $this->isPreparedStatementReprepareError($exception)) {
+                throw $exception;
+            }
+
+            DB::purge();
+            $callback();
+        }
+    }
+
+    protected function isPreparedStatementReprepareError(QueryException $exception): bool
+    {
+        $message = $exception->getMessage();
+        $previousMessage = $exception->getPrevious()?->getMessage() ?? '';
+
+        return (int) $exception->getCode() === 1615
+            || str_contains($message, '1615')
+            || str_contains($previousMessage, '1615')
+            || str_contains($message, 'Prepared statement needs to be re-prepared');
     }
 }
