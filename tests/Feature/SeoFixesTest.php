@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\AuthorSection;
+use App\Models\AuthorSubsection;
 use App\Models\Contact;
 use App\Models\Menu\Menu;
 use App\Models\Page\Page;
@@ -84,6 +86,35 @@ it('aligns footer menus with the header and existing services', function () {
         $this->get('/')->assertDontSee($oldLink, false);
         $this->get('/en')->assertDontSee($oldLink, false);
     }
+});
+
+it('uses the green open graph image across the avtor section and its nested pages', function () {
+    expect(public_path('img/og-avtor-green.webp'))->toBeFile();
+
+    $section = AuthorSection::query()->create([
+        'title' => 'Авторские права',
+        'title_en' => 'Copyright',
+        'description' => 'Описание',
+        'description_en' => 'Description',
+        'slug' => 'og-test-rights',
+        'icon' => 'law',
+    ]);
+    AuthorSubsection::query()->create([
+        'author_section_id' => $section->id,
+        'title' => 'Подраздел',
+        'title_en' => 'Subsection',
+        'description' => 'Описание',
+        'description_en' => 'Description',
+        'slug' => $section->slug.'/og-child',
+    ]);
+
+    foreach (['/avtor', '/en/avtor', '/avtor/'.$section->slug, '/en/avtor/'.$section->slug, '/avtor/'.$section->slug.'/og-child', '/en/avtor/'.$section->slug.'/og-child'] as $url) {
+        $this->get($url)
+            ->assertSuccessful()
+            ->assertSee('og:image" content="'.asset('img/og-avtor-green.webp').'"', false);
+    }
+
+    $this->get('/')->assertSee('og:image" content="'.asset('img/og-grand-kg.webp').'"', false);
 });
 
 it('uses the new default open graph image and provides unique clean metadata for all remaining pages', function () {

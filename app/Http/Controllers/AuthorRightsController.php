@@ -12,6 +12,7 @@ class AuthorRightsController extends Controller
     public function index()
     {
         return view('author-rights', [
+            'og_img' => asset('img/og-avtor-green.webp'),
             'title' => __('Авторское право'),
             'description' => __('Защита авторских и смежных прав, регистрация произведений, досудебное и судебное урегулирование споров в сфере интеллектуальной собственности.'),
             'breadcrumbs' => [
@@ -30,6 +31,7 @@ class AuthorRightsController extends Controller
         request()->attributes->set('translation_complete', $section->hasEnglishTranslation('title', 'description'));
 
         return view('author-section', [
+            'og_img' => asset('img/og-avtor-green.webp'),
             'section' => $section,
             'title' => $title,
             'description' => Str::limit($section->translated('description'), 160),
@@ -57,6 +59,7 @@ class AuthorRightsController extends Controller
         request()->attributes->set('translation_complete', $authorSubsection->hasEnglishTranslation('title', 'description'));
 
         return view('author-subsection', [
+            'og_img' => asset('img/og-avtor-green.webp'),
             'section' => $section,
             'subsection' => $authorSubsection,
             'title' => $title,
