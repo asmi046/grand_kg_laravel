@@ -14,6 +14,8 @@ class IndexController extends Controller
             ->get()
             ->keyBy('key');
 
+        request()->attributes->set('translation_complete', $blocks->every(fn (HomeBlock $block): bool => $block->hasEnglishTranslation('title')));
+
         return view('index', [
             'blocks' => $blocks,
         ]);

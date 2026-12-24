@@ -3,17 +3,17 @@
 ])
 
 @php
-    $eyebrow = $block?->subtitle ?? 'О компании';
-    $title = $block?->title ?? 'Экспертиза, которой доверяют';
-    $texts = $block?->content['texts'] ?? [
-        ['text' => 'Наша команда объединяет опытных юристов и консультантов, которые помогают клиентам решать правовые задачи любой сложности. Мы выстраиваем долгосрочные отношения, основанные на доверии, профессионализме и внимании к деталям.'],
-        ['text' => 'Сопровождаем сделки, консультируем по корпоративным вопросам и защищаем интересы клиентов в судах — от первой консультации до полного закрытия вопроса.'],
+    $eyebrow = $block?->translated('subtitle') ?? __('О компании');
+    $title = $block?->translated('title') ?? __('Экспертиза, которой доверяют');
+    $texts = $block?->translatedArray('content')['texts'] ?? [
+        ['text' => __('Наша команда объединяет опытных юристов и консультантов, которые помогают клиентам решать правовые задачи любой сложности. Мы выстраиваем долгосрочные отношения, основанные на доверии, профессионализме и внимании к деталям.')],
+        ['text' => __('Сопровождаем сделки, консультируем по корпоративным вопросам и защищаем интересы клиентов в судах — от первой консультации до полного закрытия вопроса.')],
     ];
-    $button = $block?->content['button'] ?? ['label' => 'Связаться с нами', 'url' => '/contacts'];
-    $images = $block?->content['images'] ?? [
-        ['image' => 'img/grohotov_an.webp', 'alt' => 'Команда Грандъ за работой'],
-        ['image' => 'img/ab_1.webp', 'alt' => 'Специалисты компании ГрандЪ'],
-        ['image' => 'img/ab_2.webp', 'alt' => 'Эксперты компании ГрандЪ'],
+    $button = $block?->translatedArray('content')['button'] ?? ['label' => __('Связаться с нами'), 'url' => '/contacts'];
+    $images = $block?->translatedArray('content')['images'] ?? [
+        ['image' => 'img/grohotov_an.webp', 'alt' => __('Команда Грандъ за работой')],
+        ['image' => 'img/ab_1.webp', 'alt' => __('Специалисты компании ГрандЪ')],
+        ['image' => 'img/ab_2.webp', 'alt' => __('Эксперты компании ГрандЪ')],
     ];
 @endphp
 
@@ -28,7 +28,7 @@
                 <p class="about-section-text">{{ is_array($text) ? ($text['text'] ?? '') : $text }}</p>
             @endforeach
             @if ($button['label'] ?? null)
-                <a class="button" href="{{ $button['url'] ?? '#' }}">{{ $button['label'] }}</a>
+                <a class="button" href="{{ localized_url($button['url'] ?? '#') }}">{{ $button['label'] }}</a>
             @endif
         </div>
         <div class="about-section-media">

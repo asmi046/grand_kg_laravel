@@ -1,0 +1,399 @@
+{
+  "menus": {
+    "Услуги": "Services",
+    "О нас": "About us",
+    "Цены": "Prices",
+    "Кейсы": "Cases",
+    "Авторское право": "Copyright law",
+    "Контакты": "Contacts",
+    "Главная": "Home",
+    "Арбитражные споры": "Arbitration disputes",
+    "Процедура банкротства": "Bankruptcy proceedings",
+    "Налоговые споры": "Tax disputes",
+    "Сопровождение бизнеса": "Business legal support",
+    "Корпоративное право": "Corporate law",
+    "Интеллектуальная собственность": "Intellectual property",
+    "Сопровождение сделок": "Transaction support",
+    "Кадастровые вопросы": "Cadastral value disputes"
+  },
+  "price_offers": [
+    "Oral consultation (legal advice) not requiring analysis of documents or case law",
+    "Oral consultation with prior review of a set of documents and case law",
+    "Written consultation; drafting applications, complaints and petitions to state and municipal authorities, officials and other organizations",
+    "Drafting articles of association, regulations, contracts, agreements and other complex legal documents",
+    "Obtaining and collecting case evidence, sending inquiries (including attorney inquiries), interviewing persons with their consent and drafting a record — per day engaged",
+    "Drafting a statement of claim, administrative statement of claim or other application initiating proceedings in a court of general jurisdiction",
+    "Drafting a statement of claim or other application initiating arbitration court proceedings (including a separate dispute in bankruptcy proceedings), as well as drafting a response",
+    "Drafting other procedural documents (motions, applications, explanations, legal opinions, etc.) in cases heard by courts of general jurisdiction (per document)",
+    "Representation at first-instance hearings in civil, administrative and administrative offence cases before courts of general jurisdiction — per day engaged",
+    "Representation at first-instance hearings of arbitration courts, excluding bankruptcy cases — per day engaged",
+    "Drafting procedural documents (excluding statements of claim) in arbitration court cases (per document)",
+    "Drafting an appeal, cassation or supervisory complaint, as well as a response/objection, by a lawyer who participated in first-instance hearings — civil, administrative and administrative offence cases in courts of general jurisdiction",
+    "Drafting an appeal, cassation or supervisory complaint, as well as a response/objection, by a lawyer who did not participate in first-instance hearings — civil, administrative and administrative offence cases in courts of general jurisdiction",
+    "Drafting an appeal, cassation or supervisory complaint, as well as a response/objection, by a lawyer who participated in first-instance hearings — cases heard by arbitration courts",
+    "Drafting an appeal, cassation or supervisory complaint, as well as a response/objection, by a lawyer who did not participate in first-instance hearings — cases heard by arbitration courts",
+    "Representation at appeal and cassation hearings of courts of general jurisdiction — per day engaged",
+    "Representation at appeal and cassation hearings of arbitration courts — per day engaged",
+    "Conduct of cases considered by arbitration courts under simplified procedure",
+    "Participation in enforcement proceedings (excluding judicial appeals of actions/inaction)",
+    "Payment for participation in specific enforcement actions — per day engaged",
+    "Representation of parties in corporate disputes",
+    "Representation of parties in arbitration tribunals and mediation proceedings"
+  ],
+  "services": {
+    "arbitrazhnye-spory": "Arbitration disputes",
+    "bankrotstvo-juridicheskih-lic": "Corporate bankruptcy",
+    "nalogovye-spory": "Tax disputes",
+    "kompleksnoe-soprovozhdenie-biznesa": "Business legal support",
+    "korporativnoe-pravo": "Corporate law"
+  },
+  "author_sections": {
+    "ap-is": {
+      "title_en": "Protection of copyright and intellectual property",
+      "description_en": "What is yours remains yours — and nothing else. Unless you have documented transfer of your rights to someone else or licensed them. We do not sit idly by — and certainly not with our hands folded. We can advise you, establish the right, protect it and even register it."
+    },
+    "firma": {
+      "title_en": "Branding and corporate identity",
+      "description_en": "Thinking about personalizing and branding your business or an entire organization? Do not think too long — it is bad for you. We will do everything for you, in line with branding market trends or in the best and timeless traditions of the brand industry."
+    },
+    "smm": {
+      "title_en": "SMM / brand positioning in the online space",
+      "description_en": "Still dreaming of promoting yourself on social media, in messengers and in search engines? And rightly so! Any online promotion (as long as there is access to the Internet) is an essential and indispensable process on the path to success — the very best success."
+    },
+    "marketing": {
+      "title_en": "PR, marketing and analytics",
+      "description_en": "Tired of marketing \"Aquarians\" and incompetent data processing? We are too. That is why we earned a relevant degree back in the day and have been practicing for more than 15 years. We stand behind our numbers and answer every question and clarification."
+    },
+    "events": {
+      "title_en": "Events, occasions and promotion",
+      "description_en": "Fed up with dull corporate parties in the \"salad bowl\" or \"boring party\" format? Unsure what event to organize for your brand? Not even sure whether you need one at all? We will advise, discuss and make the (most decisive) decision for you."
+    },
+    "reklama": {
+      "title_en": "Design, advertising production and clearance",
+      "description_en": "Do agency account managers fail to inspire confidence and weary you with cookie-cutter solutions? Yes. Us too. We have no such managers — not even promising juniors. Seasoned, experienced and knowledgeable professionals are ready to take any task into their capable hands."
+    },
+    "sudebka": {
+      "title_en": "Case law in copyright and intellectual property",
+      "description_en": "Do you hesitate and dread litigation? For what reason? We will prepare everything, file everything and keep you informed. And not only informed, but guided by the hand through the most difficult and critical moments."
+    }
+  },
+  "author_subsections": {
+    "ap-is/support": {
+      "title_en": "Legal support",
+      "description_en": "We take your creation firmly by the hand and guide it from creation through the emergence and registration of rights."
+    },
+    "ap-is/fips": {
+      "title_en": "Copyright and intellectual property registration",
+      "description_en": "We firmly and clearly register all types of copyright and intellectual property, as well as patents and scientific developments. Affordable — but not cheap."
+    },
+    "ap-is/dosudebka": {
+      "title_en": "Pre-trial protection of copyright and related rights",
+      "description_en": "We will surely surprise those who decided that your creation or intellectual work is not your property. We have been keeping them surprised for more than 15 years."
+    },
+    "ap-is/sudebka": {
+      "title_en": "Judicial protection of copyright and related rights",
+      "description_en": "We compel defendants — already surprised by pre-trial claims — to respect and comply with the simple requirement of observing copyright and related rights."
+    },
+    "firma/brand": {
+      "title_en": "Development and launch of logos, brands and trademarks",
+      "description_en": "From the earliest stages of our professional work, we have sought not only to develop logos and brands, but also to bring them to market and support clients who entrusted us with the core of their identity — their emblem."
+    },
+    "firma/re-brand": {
+      "title_en": "Rebranding, strengthening corporate identity and post-branding",
+      "description_en": "Need urgent \"resuscitation\" of a brand or corporate identity? Tired of a logo that has served for years? We are too. Can no longer bear looking at the branding you started with? Neither can we. Every day we upgrade our skills so we know which logos and brand systems should be abandoned, which need refinement and which should be forgotten the very same day."
+    },
+    "firma/fips": {
+      "title_en": "Registration of logos, corporate identities and copyrighted elements",
+      "description_en": "We firmly and clearly register all types of copyright and intellectual property, as well as patents and scientific developments. Affordable — but not cheap."
+    },
+    "smm/posev": {
+      "title_en": "Campaign development and promotion strategy",
+      "description_en": "Not sure how to \"move\" a product into the mass market or how to create exclusivity for an author’s or limited-edition product? Stop staying in the dark. We analyze, connect, isolate and refine everything — and then show it to your consumer: the beloved, essential and most important consumer for your business."
+    },
+    "smm/consalting": {
+      "title_en": "Consulting on positioning in social media and online spaces",
+      "description_en": "Not ready to spend on custom development and an exclusive strategy? Come to us for tea. We are ready to discuss, assess and recommend — and to charge for our work. Every minute of our valuable time together must be paid for. Enjoy the tea on the house — hospitality from the heart!"
+    },
+    "smm/support": {
+      "title_en": "SMM support and image seeding in social media and online spaces",
+      "description_en": "Tired of \"young and brash\" agencies with outrageous fees? We are too — we understand. So we offer a wide choice of service options and packages for your personal brand, organization or small sole proprietorship. Market prices can be lower or higher; we aim for the \"golden mean\"."
+    },
+    "marketing/campaign": {
+      "title_en": "Development and execution of marketing and PR campaigns",
+      "description_en": "Remember the legendary Yota ad on a coyote’s backside? Or Foster’s Rules in Australia with Russian-language seeding? Or the brilliant, large-scale offline and RuNet seeding? Exactly. We can do the same for you. We really can…"
+    },
+    "marketing/research": {
+      "title_en": "Research in marketing, PR and demand",
+      "description_en": "There is little we have not counted and studied — from analyzing \"Azbuka\" to calibrating the volume of a \"Megafon\". We have even calculated the cost and volume of a takeaway cup of hot coffee (so essential to many). We will count, reconcile, study and recommend for you too."
+    },
+    "marketing/support": {
+      "title_en": "Marketing support and PR campaigns",
+      "description_en": "Did you like how we calculated, analyzed and presented the final result? We always like that too. So we are ready to support your marketing and research — and your business — monthly, annually or even weekly."
+    },
+    "events/promo": {
+      "title_en": "Promotions and promo campaigns",
+      "description_en": "Any promotions and promo campaigns — literally any. We have accumulated so much experience behind us and at our disposal that we run regular campaigns to promote it."
+    },
+    "events/party": {
+      "title_en": "Original events and occasions",
+      "description_en": "Events. Occasions. Parties. Tastings. Open-air and closed-door formats. Entrance actions and exit actions. Whatever you wish — and whatever we approve together with you."
+    },
+    "reklama/maket": {
+      "title_en": "Layout and creative development",
+      "description_en": "Any layout. Large-scale and multi-format designs. Engineering documentation. Design projects of any complexity."
+    },
+    "reklama/souvenirs": {
+      "title_en": "Promotional merchandise",
+      "description_en": "Mugs, key rings, pennants, calendars, mouse pads, badges. Bored? Very? We develop and deliver any merchandise for your business or personal use — even the most creative and unconventional."
+    },
+    "reklama/production": {
+      "title_en": "Advertising products and structures",
+      "description_en": "Any kind. Literally. Even rooftop structures whose permits take a year. Even tall roadside pylons (like those at petrol stations) for your floristry studio. And anything made of flexible neon — even a glowing opening-hours sign across your entire façade."
+    },
+    "sudebka/sudebka": {
+      "title_en": "Judicial protection of copyright and related rights",
+      "description_en": "We compel defendants — already surprised by pre-trial claims — to respect and comply with the simple requirement of observing copyright and related rights."
+    },
+    "sudebka/affiliation": {
+      "title_en": "Establishing ownership of copyright and intellectual property",
+      "description_en": "We examine your situation as closely as possible and deliver a realistic \"diagnosis\". We can pull you out of even a legal \"coma\". As the Great One said: \"There are no unbeatable cases — only shortcomings of the investigator…\""
+    }
+  },
+  "home_blocks": {
+    "hero": {
+      "title_en": "Legal services for business",
+      "subtitle_en": "Grand Consulting Group",
+      "content_en": {
+        "text": "We always strive to be the best at what we do and put maximum effort into making our clients number one in theirs.",
+        "buttons": [
+          {
+            "url": "#contact-form",
+            "label": "Book a consultation",
+            "style": "primary"
+          },
+          {
+            "url": "/services",
+            "label": "View services",
+            "style": "ghost"
+          }
+        ]
+      }
+    },
+    "advantages": {
+      "title_en": "Why us",
+      "subtitle_en": "Advantages",
+      "content_en": {
+        "items": [
+          {
+            "icon": "law-47",
+            "title": "Cost reduction",
+            "text": "You substantially reduce business costs: staff salaries, payroll taxes, training, workplace equipment and related expenses."
+          },
+          {
+            "icon": "law-27",
+            "title": "Focus on strategy",
+            "text": "You free up management resources from day-to-day operations and direct them to the company's strategic goals."
+          },
+          {
+            "icon": "law-91",
+            "title": "Practical tools",
+            "text": "You gain access to effective business tools proven in our practice and client projects."
+          },
+          {
+            "icon": "law-51",
+            "title": "Flexible service model",
+            "text": "You receive an individual approach and a pricing model adapted to your tasks and business scale."
+          }
+        ]
+      }
+    },
+    "about": {
+      "title_en": "Alexander Grokhotov",
+      "subtitle_en": "Lawyer with over 15 years of experience, Candidate of Legal Sciences",
+      "content_en": {
+        "texts": [
+          "We offer only effective legal solutions for business.",
+          "We always strive to be the best at what we do and put maximum effort into making our clients number one in theirs.",
+          "We expand the scope and quality of our services in line with the requirements of today and tomorrow, because our core goal is professional management of the business now and in the future."
+        ],
+        "stats": [
+          {
+            "value": "18",
+            "label": "years of providing high-quality legal services to business"
+          },
+          {
+            "value": "1570",
+            "label": "cases won for our clients"
+          }
+        ]
+      }
+    },
+    "cta": {
+      "title_en": "Could not find the service you need?",
+      "subtitle_en": "Contact us and we will help solve your problem",
+      "content_en": {
+        "phone": "+79102171919"
+      }
+    }
+  },
+  "page_blocks": {
+    "about:intro": {
+      "title_en": "Expertise you can trust",
+      "subtitle_en": "About the company",
+      "content_en": {
+        "texts": [
+          {
+            "text": "Our team brings together experienced lawyers and consultants who help clients solve legal challenges of any complexity. We build long-term relationships based on trust, professionalism and attention to detail."
+          },
+          {
+            "text": "We support transactions, advise on corporate matters and represent clients’ interests in court — from the first consultation to complete resolution of the issue."
+          }
+        ],
+        "button": {
+          "url": "/contacts",
+          "label": "Contact us"
+        },
+        "images": [
+          {
+            "image": "img/grohotov_an.webp",
+            "alt": "The Grand team at work"
+          },
+          {
+            "image": "img/ab_1.webp",
+            "alt": "Grand specialists"
+          },
+          {
+            "image": "img/ab_2.webp",
+            "alt": "Grand experts"
+          }
+        ]
+      }
+    }
+  },
+  "contacts": {
+    "company_name": "Grand Consulting Group LLC",
+    "address": "Kursk, Pavlunovskogo St., 48a"
+  },
+  "company_regions": {
+    "г. Курск": "Kursk",
+    "г. Курск и Курская Область": "Kursk and Kursk Region",
+    "Россия (федерально)": "Russia (nationwide)",
+    "Тульская Область": "Tula Region",
+    "Международная": "International",
+    "Московская Область": "Moscow Region",
+    "г. Москва и г. Ульяновск": "Moscow and Ulyanovsk",
+    "г. Москва": "Moscow",
+    "вся Россия": "All of Russia",
+    "вся Россия, Европа, Азия": "Russia, Europe and Asia",
+    "г. Москва и Московская Область": "Moscow and Moscow Region",
+    "Курская Область": "Kursk Region",
+    "г. Тула и Тульская Область": "Tula and Tula Region",
+    "г. Старый Оскол": "Stary Oskol",
+    "г. Подольск и Московская Область": "Podolsk and Moscow Region",
+    "г. Курск и г. Рязань": "Kursk and Ryazan",
+    "г. Курчатов (Курская Область)": "Kurchatov (Kursk Region)"
+  },
+  "seo_static": {
+    "/": [
+      "Legal services for business in Kursk",
+      "Legal services for business in Kursk. Comprehensive legal support for companies."
+    ],
+    "services": [
+      "Legal services in Kursk — full list of practice areas",
+      "All legal services of our company: arbitration, corporate bankruptcy, tax disputes, business legal support, corporate law and other areas."
+    ],
+    "about": [
+      "About the company — law firm in Kursk",
+      "Information about our legal company: experience, team, working principles and advantages of working with us."
+    ],
+    "prices": [
+      "Prices for legal services in Kursk",
+      "Cost of legal services: arbitration, bankruptcy, tax disputes, business support and other practice areas."
+    ],
+    "cases": [
+      "Cases — litigation practice of our law firm in Kursk",
+      "Reviews of won cases: arbitration, leasing and tax disputes, supply and carriage disputes. Real results achieved for our clients."
+    ],
+    "avtor": [
+      "Consulting services in copyright law",
+      "Consulting in copyright law: rights registration, copyright protection, licensing and support of copyright transactions."
+    ],
+    "contacts": [
+      "Contact our law firm in Kursk",
+      "Office address, telephone numbers, email and directions to our law firm in Kursk."
+    ],
+    "page/politika-v-oblasti-obrabotki-personalnyx-dannyx": [
+      "Personal data processing policy",
+      "Personal data processing policy of our law firm in Kursk."
+    ],
+    "page/soglasie-na-obrabotku-personalnyx-dannyx": [
+      "Consent to personal data processing",
+      "Consent to personal data processing by our law firm in Kursk."
+    ],
+    "page/o-failax-cookie": [
+      "Cookie policy",
+      "Information about the use of cookies on the law firm website."
+    ],
+    "page/o-nas": [
+      "Cookie usage notice",
+      "Notice on the use of cookies on the official website."
+    ],
+    "page/soglasie-na-publikaciiu-otzyvov-na-saite": [
+      "Consent to publication of reviews on the website",
+      "Consent to processing and publication of reviews on the company website."
+    ],
+    "services/arbitrazhnye-spory": [
+      "Arbitration disputes — representation in arbitration court in Kursk",
+      "Protection in arbitration disputes: debt recovery, corporate and commercial conflicts, support of arbitration proceedings."
+    ],
+    "services/bankrotstvo-juridicheskih-lic": [
+      "Corporate bankruptcy — bankruptcy proceedings support in Kursk",
+      "Legal support for corporate bankruptcy: supervision, financial recovery, external administration and bankruptcy proceedings."
+    ],
+    "services/nalogovye-spory": [
+      "Tax disputes — protection before tax authorities in Kursk",
+      "Support during tax audits, challenging tax authority decisions and protection of interests in court."
+    ],
+    "services/kompleksnoe-soprovozhdenie-biznesa": [
+      "Comprehensive business legal support — outsourced legal services in Kursk",
+      "Ongoing legal support for business: contracts, claims and litigation work, advice and protection during inspections."
+    ],
+    "services/korporativnoe-pravo": [
+      "Corporate law — company registration, reorganization and support",
+      "Corporate law services: registration and liquidation of legal entities, corporate disputes and ongoing corporate support."
+    ]
+  },
+  "seo_cases": {
+    "cargo-fire-carrier-liability": [
+      "Cargo destroyed in transit — damages recovered from carrier, Case A57-19709/2023",
+      "Defeat at first instance and full reversal on appeal: RUB 4.1 million in damages recovered for a burned cargo."
+    ],
+    "lease-terminated-by-unauthorized-agent": [
+      "Lease terminated under power of attorney without authority — transactions declared void",
+      "A representative terminated a 4-hectare lease without authority. Cassation overturned two judgments and restored the lease."
+    ],
+    "lease-termination-saldo-recovery": [
+      "Leasing balance recovery — RUB 4.6 million awarded to the lessee",
+      "Case No. A56-17504/2024: penalties halved, fines capped and a RUB 4.6 million balance recovered for the lessee."
+    ],
+    "unfair-lease-termination-clause": [
+      "Unfair leasing contract term — court recalculates balance under Plenum No. 17",
+      "Case No. A40-169730/2025: the lessor formula was held unfair and an additional RUB 943,402.32 recovered."
+    ],
+    "torg-13-supply-documents": [
+      "TOR G-13 delivery notes as proof of supply — RUB 3.9 million recovered",
+      "Case No. A09-11036/2020: three court instances recognized TOR G-13 notes as proof of supply."
+    ],
+    "tax-dispute-gift-usn": [
+      "STS tax dispute over gifted property — assessments cancelled without litigation",
+      "An entrepreneur under STS received a gifted property from parents; a higher tax body cancelled all assessments."
+    ]
+  },
+  "service_short_descriptions": {
+    "arbitrazhnye-spory": "Resolving conflicts between business entities in commercial activity: debt recovery, protection of interests and other disputes.",
+    "bankrotstvo-juridicheskih-lic": "We protect businesses at every stage of the procedure — from pre-bankruptcy diagnostics to completion of bankruptcy proceedings.",
+    "nalogovye-spory": "Tax optimization, audit assistance, tax incentives, VAT matters and protection of interests before tax authorities.",
+    "kompleksnoe-soprovozhdenie-biznesa": "Legal support for startups, operating businesses and major projects; outsourced legal services and support during inspections by state authorities.",
+    "korporativnoe-pravo": "Registration, reorganization and liquidation of legal entities, resolution of corporate disputes and support of ongoing company operations."
+  }
+}

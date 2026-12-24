@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
 <head>
     <meta charset="UTF-8">
@@ -24,6 +24,7 @@
 
     <script>
         window.Laravel = {
+            locale: '{{ app()->getLocale() }}',
             assetUrl: '{{ asset('') }}',
             storageUrl: '{{ Storage::url('') }}'
         };
@@ -97,8 +98,8 @@
 
     <x-mobile-menu>
         <x-slot:header>
-            <a class="mm-menu__brand" href="{{ route('home') }}" aria-label="Грандъ — на главную">
-                <img src="{{ asset('img/logo.svg') }}" alt="Грандъ" width="150" height="55" decoding="async" />
+            <a class="mm-menu__brand" href="{{ localized_route('home') }}" aria-label="{{ __('Грандъ — на главную') }}">
+                <img src="{{ asset('img/logo.svg') }}" alt="{{ __('Грандъ') }}" width="150" height="55" decoding="async" />
             </a>
         </x-slot:header>
 
@@ -117,9 +118,9 @@
     </x-mobile-menu>
 
     <div class="modal_win" id="modal_app">
-        <cookies-warning privacy-policy-link="{{ route('page', 'politika-v-oblasti-obrabotki-personalnyx-dannyx') }}"
-            cookies-info-link="{{ route('page', 'o-failax-cookie') }}"
-            privacy-policy-accept-link="{{ route('page', 'soglasie-na-obrabotku-personalnyx-dannyx') }}"></cookies-warning>
+        <cookies-warning privacy-policy-link="{{ localized_route('page', 'politika-v-oblasti-obrabotki-personalnyx-dannyx') }}"
+            cookies-info-link="{{ localized_route('page', 'o-failax-cookie') }}"
+            privacy-policy-accept-link="{{ localized_route('page', 'soglasie-na-obrabotku-personalnyx-dannyx') }}"></cookies-warning>
         <company-modal></company-modal>
     </div>
 </body>

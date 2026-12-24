@@ -1,10 +1,10 @@
 @extends('layouts.all')
 
 @section('main')
-    <x-page-header title="Услуги" />
+    <x-page-header title="{{ __('Услуги') }}" />
     <section class="breadcrumbs_section">
         <div class="container">
-            <x-breadcrumbs.main title="Услуги"></x-breadcrumbs.main>
+            <x-breadcrumbs.main title="{{ __('Услуги') }}"></x-breadcrumbs.main>
         </div>
     </section>
 

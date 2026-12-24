@@ -11,10 +11,10 @@ class ContactController extends Controller
         $contacts = Contact::allFromCacheName();
 
         return view('contacts', [
-            'title' => 'Контакты',
+            'title' => __('Контакты'),
             'contacts' => [
-                'company_name' => $contacts->get('company_name')?->value,
-                'address' => $contacts->get('address')?->value,
+                'company_name' => $contacts->get('company_name')?->translated('value'),
+                'address' => $contacts->get('address')?->translated('value'),
                 'phone' => $contacts->get('phone')?->value,
                 'phone_2' => $contacts->get('phone_2')?->value,
                 'email' => $contacts->get('email')?->value,

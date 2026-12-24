@@ -12,6 +12,8 @@ use MoonShine\Contracts\UI\FieldContract;
 use MoonShine\Laravel\Pages\Crud\FormPage;
 use MoonShine\UI\Components\Layout\Box;
 use MoonShine\UI\Components\Layout\Flex;
+use MoonShine\UI\Components\Tabs;
+use MoonShine\UI\Components\Tabs\Tab;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Image;
 use MoonShine\UI\Fields\Json;
@@ -41,6 +43,10 @@ final class HomeBlockFormPage extends FormPage
                     ->readonly(),
 
                 ...$this->fieldsForKey($key),
+
+                Tabs::make([
+                    Tab::make('English', $this->englishFieldsForKey($key)),
+                ]),
 
                 Flex::make([
                     Switcher::make('Активен', 'is_active'),
@@ -115,6 +121,35 @@ final class HomeBlockFormPage extends FormPage
         };
     }
 
+    private function englishFieldsForKey(string $key): array
+    {
+        $common = [
+            Text::make('Заголовок (EN)', 'title_en'),
+            Textarea::make('Подзаголовок (EN)', 'subtitle_en'),
+        ];
+
+        return match ($key) {
+            HomeBlock::KEY_HERO => [...$common,
+                Textarea::make('Текст (EN)', 'content_en->text'),
+                Json::make('Кнопки (EN)', 'content_en->buttons')
+                    ->fields([Text::make('Подпись', 'label'), Text::make('Ссылка', 'url'), Select::make('Стиль', 'style')->options(['primary' => 'Основная', 'ghost' => 'Контурная'])])
+                    ->creatable()->removable(),
+            ],
+            HomeBlock::KEY_ADVANTAGES => [...$common,
+                Json::make('Преимущества (EN)', 'content_en->items')
+                    ->fields([Text::make('Иконка', 'icon'), Text::make('Заголовок', 'title'), Textarea::make('Текст', 'text')])
+                    ->creatable()->removable()->vertical(),
+            ],
+            HomeBlock::KEY_ABOUT => [...$common,
+                Json::make('Тексты (EN)', 'content_en->texts')
+                    ->fields([Textarea::make('Текст', 'text')])->creatable()->removable(),
+                Json::make('Цифры (EN)', 'content_en->stats')
+                    ->fields([Text::make('Значение', 'value'), Text::make('Подпись', 'label')])->creatable()->removable(),
+            ],
+            default => $common,
+        };
+    }
+
     protected function rules(DataWrapperContract $item): array
     {
         return [
@@ -124,6 +159,9 @@ final class HomeBlockFormPage extends FormPage
             'image' => ['nullable', 'string'],
             'image2' => ['nullable', 'string'],
             'is_active' => ['boolean'],
+            'title_en' => ['nullable', 'string'],
+            'subtitle_en' => ['nullable', 'string'],
+            'content_en' => ['nullable', 'array'],
         ];
     }
 }

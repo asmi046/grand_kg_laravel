@@ -12,11 +12,11 @@ class LegalCaseController extends Controller
 
         return view('cases', [
             'cases' => $cases,
-            'title' => 'Кейсы — судебная практика',
-            'description' => 'Разборы реальных дел: лизинговые споры, поставки, перевозки, налоговые споры. Результаты, достигнутые для наших доверителей.',
+            'title' => __('Кейсы — судебная практика'),
+            'description' => __('Разборы реальных дел: лизинговые споры, поставки, перевозки, налоговые споры. Результаты, достигнутые для наших доверителей.'),
             'breadcrumbs' => [
-                ['label' => 'Главная', 'url' => route('home')],
-                ['label' => 'Кейсы', 'current' => true],
+                ['label' => __('Главная'), 'url' => localized_route('home')],
+                ['label' => __('Кейсы'), 'current' => true],
             ],
         ]);
     }
@@ -25,14 +25,16 @@ class LegalCaseController extends Controller
     {
         $case = LegalCase::published()->where('slug', $slug)->firstOrFail();
 
+        request()->attributes->set('translation_complete', $case->hasEnglishTranslation('title', 'excerpt', 'content'));
+
         return view('case', [
             'case' => $case,
-            'title' => $case->title,
-            'description' => $case->excerpt,
+            'title' => $case->translated('title'),
+            'description' => $case->translated('excerpt'),
             'breadcrumbs' => [
-                ['label' => 'Главная', 'url' => route('home')],
-                ['label' => 'Кейсы', 'url' => route('cases.index')],
-                ['label' => $case->title, 'current' => true],
+                ['label' => __('Главная'), 'url' => localized_route('home')],
+                ['label' => __('Кейсы'), 'url' => localized_route('cases.index')],
+                ['label' => $case->translated('title'), 'current' => true],
             ],
         ]);
     }

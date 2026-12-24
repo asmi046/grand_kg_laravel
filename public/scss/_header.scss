@@ -89,6 +89,13 @@
         }
     }
 
+    .header-contacts {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+    }
+
     .header-phone {
         font-weight: 700;
     }
@@ -96,6 +103,14 @@
     .header-social {
         display: flex;
         gap: 10px;
+    }
+
+    .header-language-code {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        text-shadow: none;
     }
 
     .header-social-phone {

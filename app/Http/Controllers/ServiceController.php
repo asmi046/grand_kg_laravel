@@ -19,14 +19,16 @@ class ServiceController extends Controller
             ? 'templates.services.'.$service->template
             : 'service';
 
+        request()->attributes->set('translation_complete', $service->hasEnglishTranslation('title'));
+
         return view($view, [
             'service' => $service,
-            'title' => $service->title,
-            'description' => $service->short_description,
+            'title' => $service->translated('title'),
+            'description' => $service->translated('short_description'),
             'breadcrumbs' => [
-                ['label' => 'Главная', 'url' => route('home')],
-                ['label' => 'Услуги', 'url' => route('services.index')],
-                ['label' => $service->title, 'current' => true],
+                ['label' => __('Главная'), 'url' => localized_route('home')],
+                ['label' => __('Услуги'), 'url' => localized_route('services.index')],
+                ['label' => $service->translated('title'), 'current' => true],
             ],
         ]);
     }

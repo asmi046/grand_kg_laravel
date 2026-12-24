@@ -1,7 +1,7 @@
 @extends('layouts.all')
 
 @section('main')
-    <x-page-header title="Кейсы" />
+    <x-page-header title="{{ __('Кейсы') }}" />
 
     <section class="breadcrumbs_section">
         <div class="container">
@@ -12,22 +12,22 @@
     <section class="cases-list section">
         <div class="container">
             @if ($cases->isEmpty())
-                <p>Кейсы скоро появятся.</p>
+                <p>{{ __('Кейсы скоро появятся.') }}</p>
             @else
                 <div class="cases-grid">
                     @foreach ($cases as $case)
                         <article class="case-card">
-                            <p class="case-card-category">{{ $case->category }}</p>
+                            <p class="case-card-category">{{ $case->translated('category') }}</p>
 
                             <h2 class="case-card-title">
-                                <a href="{{ route('cases.show', $case->slug) }}">{{ $case->title }}</a>
+                                <a href="{{ localized_route('cases.show', $case->slug) }}">{{ $case->translated('title') }}</a>
                             </h2>
 
-                            <p class="case-card-excerpt">{{ $case->excerpt }}</p>
+                            <p class="case-card-excerpt">{{ $case->translated('excerpt') }}</p>
 
                             <div class="case-card-meta">
                                 @if ($case->case_number)
-                                    <span>Дело № {{ $case->case_number }}</span>
+                                    <span>{{ __('Дело') }} № {{ $case->case_number }}</span>
                                 @endif
                                 @if ($case->decision_date)
                                     <span>{{ $case->decision_date->format('d.m.Y') }}</span>
@@ -38,7 +38,7 @@
                                 @if ($case->result_amount)
                                     <span class="case-card-amount">{{ number_format((float) $case->result_amount, 0, ',', ' ') }} ₽</span>
                                 @endif
-                                <a class="button case-card-link" href="{{ route('cases.show', $case->slug) }}">Подробнее</a>
+                                <a class="button case-card-link" href="{{ localized_route('cases.show', $case->slug) }}">{{ __('Подробнее') }}</a>
                             </div>
                         </article>
                     @endforeach

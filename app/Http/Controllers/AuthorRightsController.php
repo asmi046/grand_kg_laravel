@@ -12,11 +12,11 @@ class AuthorRightsController extends Controller
     public function index()
     {
         return view('author-rights', [
-            'title' => 'Авторское право',
-            'description' => 'Защита авторских и смежных прав, регистрация произведений, досудебное и судебное урегулирование споров в сфере интеллектуальной собственности.',
+            'title' => __('Авторское право'),
+            'description' => __('Защита авторских и смежных прав, регистрация произведений, досудебное и судебное урегулирование споров в сфере интеллектуальной собственности.'),
             'breadcrumbs' => [
-                ['label' => 'Главная', 'url' => route('home')],
-                ['label' => 'Авторское право', 'current' => true],
+                ['label' => __('Главная'), 'url' => localized_route('home')],
+                ['label' => __('Авторское право'), 'current' => true],
             ],
             'sections' => AuthorSection::query()->orderBy('order')->orderBy('id')->get(),
             'companies' => Company::query()->published()->orderBy('title')->get(),
@@ -25,14 +25,18 @@ class AuthorRightsController extends Controller
 
     public function show(AuthorSection $section)
     {
+        $title = $section->translated('title');
+
+        request()->attributes->set('translation_complete', $section->hasEnglishTranslation('title', 'description'));
+
         return view('author-section', [
             'section' => $section,
-            'title' => $section->title,
-            'description' => Str::limit($section->description, 160),
+            'title' => $title,
+            'description' => Str::limit($section->translated('description'), 160),
             'breadcrumbs' => [
-                ['label' => 'Главная', 'url' => route('home')],
-                ['label' => 'Авторское право', 'url' => route('author-rights.index')],
-                ['label' => $section->title, 'current' => true],
+                ['label' => __('Главная'), 'url' => localized_route('home')],
+                ['label' => __('Авторское право'), 'url' => localized_route('author-rights.index')],
+                ['label' => $title, 'current' => true],
             ],
             'companies' => $section->companies()
                 ->published()
@@ -43,25 +47,25 @@ class AuthorRightsController extends Controller
         ]);
     }
 
-    /**
-     * Страница подраздела раздела авторского права.
-     */
     public function subsection(AuthorSection $section, string $subsection)
     {
         $authorSubsection = AuthorSubsection::query()
             ->where('slug', $section->slug.'/'.$subsection)
             ->firstOrFail();
+        $title = $authorSubsection->translated('title');
+
+        request()->attributes->set('translation_complete', $authorSubsection->hasEnglishTranslation('title', 'description'));
 
         return view('author-subsection', [
             'section' => $section,
             'subsection' => $authorSubsection,
-            'title' => $authorSubsection->title,
-            'description' => Str::limit($authorSubsection->description, 160),
+            'title' => $title,
+            'description' => Str::limit($authorSubsection->translated('description'), 160),
             'breadcrumbs' => [
-                ['label' => 'Главная', 'url' => route('home')],
-                ['label' => 'Авторское право', 'url' => route('author-rights.index')],
-                ['label' => $section->title, 'url' => route('author-rights.show', $section)],
-                ['label' => $authorSubsection->title, 'current' => true],
+                ['label' => __('Главная'), 'url' => localized_route('home')],
+                ['label' => __('Авторское право'), 'url' => localized_route('author-rights.index')],
+                ['label' => $section->translated('title'), 'url' => localized_route('author-rights.show', $section)],
+                ['label' => $title, 'current' => true],
             ],
             'companies' => $authorSubsection->companies()
                 ->published()

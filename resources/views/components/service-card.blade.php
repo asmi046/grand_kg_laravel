@@ -11,5 +11,5 @@
     </div>
     <h3>{{ $title }}</h3>
     <p>{{ $description }}</p>
-    <a class="button button-outline service-link" href="{{ $slug }}">Подробнее</a>
+    <a class="button button-outline service-link" href="{{ $slug }}">{{ __('Подробнее') }}</a>
 </article>

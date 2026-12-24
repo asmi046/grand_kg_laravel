@@ -25,7 +25,7 @@ class BreadcrumbsComposer
     private function buildItems(array $data): array
     {
         $items = [
-            ['label' => 'Главная', 'url' => route('home'), 'current' => false],
+            ['label' => __('Главная'), 'url' => localized_route('home'), 'current' => false],
         ];
 
         if (request()->route()?->named('search-tovar')) {
@@ -35,7 +35,7 @@ class BreadcrumbsComposer
             if (is_string($article) && $article !== '') {
                 $items[] = [
                     'label' => $article,
-                    'url' => route('search', ['search' => $article]),
+                    'url' => localized_route('search', ['search' => $article]),
                     'current' => false,
                 ];
             }

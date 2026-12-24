@@ -1,7 +1,7 @@
 @props([
     'title' => '',
     'subtitle' => '',
-    'buttonText' => 'Будем рады ответить на ваши вопросы',
+    'buttonText' => __('Будем рады ответить на ваши вопросы'),
     'image' => '',
     'imageAlt' => '',
     'caption' => '',
@@ -9,7 +9,7 @@
 ])
 
 @php
-    $buttonLink = telegram_chat_link() ?: route('contacts.index');
+    $buttonLink = telegram_chat_link() ?: localized_route('contacts.index');
 @endphp
 
 <section @class(['autor-hero-section', 'autor-hero-section--reverse' => $reverse])

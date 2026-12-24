@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             LegalCaseSeeder::class,
             HomeBlockSeeder::class,
             PageBlockSeeder::class,
+            EnglishContentSeeder::class,
         ]);
 
     }

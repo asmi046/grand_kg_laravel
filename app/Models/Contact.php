@@ -2,16 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEnglishTranslations;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
 class Contact extends Model
 {
+    use HasEnglishTranslations;
+
     public $fillable = [
         'name',
         'title',
         'value',
+        'value_en',
     ];
 
     public static function allFromCacheName(): Collection

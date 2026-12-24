@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEnglishTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class LegalCase extends Model
 {
+    use HasEnglishTranslations;
     use HasFactory;
 
     /**
@@ -38,11 +40,23 @@ class LegalCase extends Model
         'disclaimer',
         'is_published',
         'sort_order',
+        'category_en',
+        'title_en',
+        'subtitle_en',
+        'excerpt_en',
+        'court_en',
+        'content_en',
+        'results_en',
+        'cta_title_en',
+        'cta_text_en',
+        'disclaimer_en',
     ];
 
     protected $casts = [
         'content' => 'array',
+        'content_en' => 'array',
         'results' => 'array',
+        'results_en' => 'array',
         'decision_date' => 'date',
         'result_amount' => 'decimal:2',
         'is_published' => 'boolean',
@@ -66,7 +80,7 @@ class LegalCase extends Model
      */
     public function getContentBlocksAttribute(): array
     {
-        return collect($this->content ?? [])
+        return collect($this->translatedArray('content') ?? [])
             ->map(fn (array $block): array => [
                 'title' => $block['title'] ?? null,
                 'title_type' => $block['title_type'] ?? 'paragraph',

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEnglishTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +21,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class HomeBlock extends Model
 {
+    use HasEnglishTranslations;
     use HasFactory;
 
     public const string KEY_HERO = 'hero';
@@ -48,6 +50,9 @@ class HomeBlock extends Model
         'image',
         'image2',
         'is_active',
+        'title_en',
+        'subtitle_en',
+        'content_en',
     ];
 
     /**
@@ -57,6 +62,7 @@ class HomeBlock extends Model
     {
         return [
             'content' => 'array',
+            'content_en' => 'array',
             'is_active' => 'boolean',
         ];
     }

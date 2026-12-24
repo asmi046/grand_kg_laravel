@@ -1,0 +1,361 @@
+{
+  "cargo-fire-carrier-liability": {
+    "category_en": "Case law · Carriage and freight forwarding",
+    "title_en": "The cargo burned in transit — and the carrier claimed to have nothing to do with the carriage",
+    "subtitle_en": "Case No. A57-19709/2023: a first-instance defeat, a complete reversal on appeal and recovery of RUB 4.1 million in damages for the client",
+    "excerpt_en": "A truck carrying goods worth RUB 4.1 million burned to the ground at kilometre 775 of the Don highway. When the freight forwarder demanded that the carrier it had engaged compensate the lost cargo, the carrier gave an unexpected answer: 'What carriage? I have nothing to do with this.' The first-instance court agreed. We had to assemble the evidence anew — and the appellate court recovered every last kopeck.",
+    "court_en": "Arbitration Court of Saratov Region; Twelfth Arbitration Court of Appeal",
+    "content_en": [
+      {
+        "title": "Facts: a highway fire and the carrier's denial",
+        "title_type": "h2",
+        "text": "<p>The dispute arose from a multi-tier chain typical of freight transport. The cargo owner contracted with a major transport company, which engaged a freight forwarder (our client), and the forwarder, to perform its obligations, found a specific carrier — through a freight exchange.</p><p>On 20 May 2023, the forwarder and carrier signed a contract-order: 18 pallets of consumer goods weighing 3.7 tonnes on the route 'Bely Rast (Moscow Region) — Rostov-on-Don'. The carrier supplied a tractor unit and a driver.</p><p>The next day, 21 May at 14:15, at kilometre 775 of the Don highway, the vehicle caught fire. The truck and cargo were completely destroyed. The declared value of the cargo was RUB 4,127,231.</p><p>The forwarder compensated its customer above it in the chain and sued the carrier. And here the first surprise came.</p>"
+      },
+      {
+        "title": "The carrier's defence: 'That was not our waybill'",
+        "title_type": "h2",
+        "text": "<p>The carrier did not dispute the cause of the fire. Instead, it chose a more ingenious line of defence: the consignment note under which the driver accepted the goods did not relate to the contract-order. The consignor named in the waybill was a different organization, and the forwarder itself was named not as the customer, but as the carrier. Therefore, there was no evidence of the defendant's involvement in the carriage — and nothing to compensate.</p><p>The first-instance court accepted this logic and dismissed the claim: 'no evidence was submitted that the damage was caused by the defendant's actions'. At that point, many companies would have ended the story. We appealed.</p>"
+      },
+      {
+        "title": "How the appeal untangled the knot: eight arguments",
+        "title_type": "h2",
+        "text": "<p>The court compared contract-order No. 7823 and consignment note No. MSD-014614 — and found completely identical details:</p><table><tr><th>Detail</th><th>Contract-order No. 7823</th><th>Consignment note No. MSD-014614</th></tr><tr><td>Trip number</td><td>MSD-004122</td><td>MSD-004122</td></tr><tr><td>Route</td><td>Bely Rast — Internet Solutions LLC (Ozon)</td><td>identical</td></tr><tr><td>Loading and unloading addresses</td><td>identical</td><td>identical</td></tr><tr><td>Cargo name, quantity and weight</td><td>consumer goods, 18 pallets, 3.7 t</td><td>18 pallets, 3,678 kg</td></tr><tr><td>Driver's full name</td><td>Grigoryev S. A.</td><td>Grigoryev S. A.</td></tr><tr><td>Vehicle</td><td>FOTON, B068CP164</td><td>B068CP164</td></tr></table><p>Such a match rules out coincidence: the documents describe the same carriage.</p>"
+      },
+      {
+        "title": "Evidence of the carrier's participation",
+        "title_type": "h3",
+        "text": "<ul><li><strong>A power of attorney issued by the carrier to the driver.</strong> The case file contained a power of attorney issued by the defendant itself to its driver to receive cargo under order No. 7823 — specifying the route, trip number, make and registration number of the vehicle. It was under this power of attorney that the driver accepted the cargo, and its details appear in the waybill.</li><li><strong>The tax ID in the waybill is the defendant's tax ID.</strong> Next to the driver's name in the waybill is an INN — and it is the carrier's INN. That cannot be a coincidence.</li><li><strong>Correspondence about the fire.</strong> The day after the incident, it was the carrier that informed the forwarder that the truck had burned down, attaching photographs. A person not involved in the carriage could physically not have known this.</li><li><strong>The driver's explanations to law enforcement authorities.</strong> A ruling refusing to initiate a criminal case showed that the driver worked for the defendant, rented that very FOTON vehicle B068CP164 and made the Moscow — Rostov-on-Don trip acting on behalf of the carrier under its power of attorney. The defendant never refuted these explanations.</li><li><strong>The 'wrong' waybill is a consequence of a multi-tier chain, not proof of non-involvement.</strong> When concluding the contract-order with the carrier, the forwarder was itself performing obligations to the customer above it. That is why the consignor in the waybill is an organization at a higher level and the forwarder is named as the carrier. This is not a contradiction, but an accurate reflection of the actual structure of contractual relationships.</li></ul>"
+      },
+      {
+        "title": "Outcome",
+        "title_type": "h2",
+        "text": "<p>By ruling of the Twelfth Arbitration Court of Appeal dated 17 December 2024, the first-instance judgment was set aside and the claim granted in full: the carrier was ordered to pay RUB 4,127,230.77 in damages and RUB 46,636 in litigation costs.</p>"
+      }
+    ],
+    "results_en": [
+      {
+        "label": "damages recovered for the client",
+        "value": "4,127,230.77 ₽"
+      },
+      {
+        "label": "litigation costs shifted to the defendant",
+        "value": "46,636 ₽"
+      },
+      {
+        "label": "lost at first instance — and fully reversed on appeal",
+        "value": "1 instance"
+      }
+    ],
+    "cta_title_en": "Is the carrier refusing to compensate lost cargo?",
+    "cta_text_en": "We collect evidence of a carrier's participation in carriage even in complex multi-tier contract chains — and achieve recovery at any stage of the dispute, from a demand letter to cassation.",
+    "disclaimer_en": "The outcome described was achieved in a specific case and does not guarantee a similar result in other disputes: a court decision depends on the circumstances of each case. This material is for informational purposes only and is not a public offer or a guarantee of outcome (Article 9.1 of the Federal Law \"On Advertising\")."
+  },
+  "lease-terminated-by-unauthorized-agent": {
+    "category_en": "Case law · Invalidity of transactions · Land",
+    "title_en": "In two days a farmer lost the lease of 4 hectares — under a power of attorney that did not grant such authority",
+    "subtitle_en": "A representative terminated the lease and 'gave' the plot to a competing company. Two court instances refused the farmer. Cassation overturned both decisions and declared the entire chain of transactions void",
+    "excerpt_en": "In the morning the farmer leased agricultural land under a lease registered in the Unified State Register of Real Estate — and two days later the same plot was formally leased to a competing organization. The farmer signed nothing himself: a 'representative' acting under a notarized power of attorney did it for him. The first-instance and appellate courts dismissed the claim, treating the power of attorney as a 'general' one. Cassation examined not the document's label, but its content — and returned everything to the farmer: the lease, the plot and the right to use it.",
+    "court_en": "first-instance arbitration court; appellate arbitration court; cassation arbitration court",
+    "content_en": [
+      {
+        "title": "Facts: a power of attorney that became a weapon",
+        "title_type": "h2",
+        "text": "<p>In early 2021, the owner leased an agricultural land plot of more than 4 hectares to a farmer — under a 15-year contract registered in the Unified State Register of Real Estate (EGRN). For more than a year the farmer cultivated the land and incurred expenses.</p><p>The farmer held a notarized power of attorney issued in favour of an acquaintance — a lengthy document with a wide list of powers: representing interests in courts and public bodies, receiving documents and signing applications. As emerged later, the power of attorney had been executed at the request of the farmer's mother, who died shortly before the events described — and after her death any interaction with the 'representative' ceased.</p><p>In spring 2022, within a single day, what makes this case textbook material happened:</p><table><tr><th>Event</th><th>Participants</th></tr><tr><td>The representative, on behalf of the farmer, signs an agreement terminating the existing lease</td><td>Representative and owner</td></tr><tr><td>On the same day, the owner leases the same plot to a competing organization under a new contract</td><td>Owner and competitor</td></tr><tr><td>Two days later, applications to register both transactions are filed with Rosreestr</td><td>—</td></tr></table><p>A lease right registered in the EGRN and exercised for over a year left the farmer within 48 hours — without his knowledge or consent. A telling detail: the director of the competing organization was a close relative of the farmer with whom the farmer had corporate and property disagreements. The 'interception' did not look accidental.</p>"
+      },
+      {
+        "title": "Positions of the parties",
+        "title_type": "h2",
+        "text": "<p><strong>The farmer's position.</strong> The representative abused trust and exceeded his authority: the power of attorney did not empower him to dispose of the farmer's contractual rights, still less to terminate the lease of a registered property. The termination agreement is invalid — and so is the subsequent contract with the competitor, concluded in respect of property that had not lawfully ceased to be leased by the farmer.</p><p><strong>The competing organization's position.</strong> The representative acted under a 'general' power of attorney covering a wide range of powers. And even if he had not — the existence of several leases over the same property does not by itself invalidate them: the law provides another remedy in that situation, recovery of damages from the landlord.</p><p><strong>The first-instance and appellate courts</strong> dismissed the farmer's claim, holding that the notarized power of attorney was a 'general' one and covered authority to terminate the lease.</p>"
+      },
+      {
+        "title": "A 'general' power of attorney is not synonymous with unlimited authority",
+        "title_type": "h3",
+        "text": "<p>The circuit court applied Article 431 of the Civil Code of the Russian Federation to the power of attorney — literal interpretation. The conclusion was unequivocal: the list of the representative's powers was limited to procedural and administrative acts — representation in courts and public bodies and receipt of documents. The document contained no authority to dispose of registered rights, including termination of a lease.</p><p>The court reinforced its conclusion by citing paragraph 1 of Article 185.1 of the Civil Code: a power of attorney to dispose of rights registered in state registers must not only be notarized — it must expressly provide for such powers. Notarial form by itself does not expand content.</p>"
+      },
+      {
+        "title": "Prejudicial effect: the absence of authority had already been established",
+        "title_type": "h3",
+        "text": "<p>Under analogous circumstances — the same representative, the same power of attorney and similar land plots — several district courts had already established in 2023 that the representative had not been empowered to act on the farmer's behalf. Those rulings had entered into legal force and had prejudicial effect (Article 69 of the Arbitration Procedure Code), which the lower arbitration courts unlawfully ignored.</p><p>A further detail: during attorney disciplinary proceedings, the representative himself explained that he had never provided legal assistance to the farmer in his business activities.</p>"
+      },
+      {
+        "title": "The entire chain of transactions is void",
+        "title_type": "h3",
+        "text": "<p>Because the representative acted without authority and the farmer never subsequently ratified the transaction, the court applied Article 168 of the Civil Code and paragraph 124 of the Resolution of the Plenum of the Supreme Court of the Russian Federation No. 25 of 23 June 2015: the termination agreement, as an integral part of the main contract, is void rather than merely voidable. For the owner of the plot, the scope of the representative's powers 'could not but be obvious' — she had the opportunity to review the power of attorney when signing the termination agreement.</p><p>The same fate befell the contract with the competitor. The court established coordination of the defendants' actions:</p><ul><li>the purpose of signing the termination agreement from the outset was to conclude a new lease with the competitor;</li><li>the competing organization knew that termination of the previous lease opened its way to the lease;</li><li>the lease right left the farmer's possession against his will;</li><li>a transfer-and-acceptance act signed by an unauthorized person does not prove return of the plot to the landlord.</li></ul><p>This also refuted the argument about a 'good-faith tenant': damages recovery is a remedy for a good-faith counterparty, whereas the competing organization acted in knowing bad faith, aware of the circumstances of the prior lease. The court rejected arguments about the parties' personal relationships, corporate conflicts and division of marital property as legally irrelevant.</p>"
+      },
+      {
+        "title": "Outcome",
+        "title_type": "h2",
+        "text": "<p>By ruling of the cassation arbitration court, the first-instance and appellate judgments were set aside and a new judicial act adopted: the lease termination agreement was declared invalid, the lease with the competing organization declared invalid, the original lease recognized as remaining in force, and the land plot ordered to be returned to the farmer's actual use.</p>"
+      }
+    ],
+    "results_en": [
+      {
+        "label": "judgments overturned by cassation",
+        "value": "2"
+      },
+      {
+        "label": "transactions declared void",
+        "value": "2"
+      },
+      {
+        "label": "original lease recognized as valid",
+        "value": "4+ ha lease"
+      },
+      {
+        "label": "subject to return to the farmer",
+        "value": "Land plot"
+      }
+    ],
+    "cta_title_en": "Was a contract signed without your knowledge — under a power of attorney with 'broad' powers?",
+    "cta_text_en": "We challenge transactions entered into by representatives exceeding their authority, restore real property rights and protect interests in any judicial instance — from first instance to cassation.",
+    "disclaimer_en": "The outcome described was achieved in a specific case and does not guarantee a similar result in other disputes: a court decision depends on the circumstances of each case. This material is for informational purposes only and is not a public offer or a guarantee of outcome (Article 9.1 of the Federal Law \"On Advertising\")."
+  },
+  "lease-termination-saldo-recovery": {
+    "category_en": "Case law · Leasing",
+    "title_en": "The lessor repossessed the equipment and charged penalties for every conceivable breach. Result — the balance was awarded to the lessee",
+    "subtitle_en": "Case No. A56-17504/2024: six contracts in one proceeding, the penalty rate of 0.2% per day halved, fines capped at RUB 5,000, and technical-condition fines excluded altogether",
+    "excerpt_en": "The lessee missed payments — and the lessor terminated all six contracts, repossessed the equipment and produced a counter-calculation with penalties of 0.2% per day and a dozen fines. In the defendant's logic, the debtor still owed him money even after the repossessed property was sold. The court examined the calculation line by line: it halved the late-payment penalty, limited fines to symbolic amounts and excluded technical-condition fines altogether — and ultimately ordered payment of RUB 4.6 million in favour of our client.",
+    "court_en": "Arbitration Court of Saint Petersburg and Leningrad Region",
+    "content_en": [
+      {
+        "title": "Facts: six contracts, arrears, repossession",
+        "title_type": "h2",
+        "text": "<p>In 2021–2022 the lessee entered into six finance lease (leasing) contracts for various equipment. When payment arrears arose, the lessor unilaterally terminated the contracts and repossessed the leased assets. What followed is a classic situation in which a debtor feels doomed: termination was due to their breach, the repossessed property was sold, and the lessor demands additional penalties on top.</p><p>But leasing law is structured differently. A lessor must account for the entire economics of the transaction: how much financing it actually provided, how much it received from the lessee and for how much it sold the repossessed property. The difference — the 'balance of mutual obligations' — is returned to the party in whose favour it falls. Our client calculated each contract and established that the balance was in its favour. Its demand letter went unanswered, and litigation began.</p>"
+      },
+      {
+        "title": "Six contracts — one case",
+        "title_type": "h2",
+        "text": "<p>Initially, the claim was filed under one contract. During the proceedings we consolidated the disputes under all six contracts into one proceeding — the total claim amount was RUB 7,733,481.99:</p><table><tr><th>Contract</th><th>Claim amount</th></tr><tr><td>No. 03062-KRS-22-AM-L dated 07.02.2022</td><td>RUB 486,720.67</td></tr><tr><td>No. 03071-KRS-22-AM-L dated 07.02.2022</td><td>RUB 486,720.68</td></tr><tr><td>No. 29553-KRS-21-AM-L dated 02.11.2021</td><td>RUB 5,870,838.92</td></tr><tr><td>No. 30960-KRS-21-AM-L dated 18.11.2021</td><td>RUB 361,792.32</td></tr><tr><td>No. 30961-KRS-22-AM-L dated 18.11.2022</td><td>RUB 229,960.71</td></tr><tr><td>No. 34345-KRS-21-AM-L dated 17.12.2021</td><td>RUB 297,448.69</td></tr></table><p>Consolidation made it possible to perform a single comprehensive calculation across all contracts with the same counterparty and eliminate the risk of contradictory judgments.</p>"
+      },
+      {
+        "title": "Battle of calculations: the balance versus fines",
+        "title_type": "h2",
+        "text": "<p>The client's position was built on the methodology of the Resolution of the Plenum of the Supreme Arbitration Court of the Russian Federation No. 17 of 14 March 2014: under each contract, the aggregate lease payments made plus the value of the repossessed property exceeded the financing provided plus the fee for that financing — so the balance fell in favour of the lessee.</p><p>The lessor answered with a counter-calculation that added to the balance everything that could possibly be added: late-payment penalties at 0.2% per day; fines for not providing a copy of the vehicle registration certificate; for breaching insurance terms and non-payment of the insurance premium; for breaching deadlines for returning leased assets; and even for breaching maintenance terms. With those sanctions included, its calculation showed a negative balance — meaning our client formally remained the debtor.</p><p>The court adopted the defendant's counter-calculation as a basis — but recalculated each sanction under Article 333 of the Civil Code. And that decision turned everything around.</p>"
+      },
+      {
+        "title": "Late-payment penalties: 0.2% per day — clearly disproportionate, reduced to 0.1%",
+        "title_type": "h3",
+        "text": "<p>The court found the contractual rate of 0.2% per day (about 73% per annum) manifestly disproportionate to the consequences of the breach and halved it. The court's reasoning follows paragraph 74 of the Resolution of the Plenum of the Supreme Court of the Russian Federation No. 7 of 24 March 2016: unlawful use of another's money must not be more profitable than lawful use — but a penalty cannot turn into an instrument of creditor enrichment either.</p>"
+      },
+      {
+        "title": "Fines for vehicle documents, insurance and return — capped at RUB 5,000 per breach",
+        "title_type": "h3",
+        "text": "<p>The fines written into the contract without limits were capped by the court at RUB 5,000 for each breach. Dozens of penalty items in the lessor's counter-calculation instantly lost their economic weight.</p>"
+      },
+      {
+        "title": "Technical-condition fines — excluded in full",
+        "title_type": "h3",
+        "text": "<p>This was the key decision in the case. The vehicles were returned to the lessor taking normal wear and tear into account — and that wear and tear had already reduced the purchase value of the repossessed property, that is, it had already been accounted for in the balance calculation. To collect additional fines for the same thing would allow the lessor to 'monetize' the same circumstances twice: first obtain a deliberately depressed sale price, and then fine the lessee for the condition of the equipment on top. The court called this unjust enrichment — and excluded the fines.</p><blockquote>'The wear and tear of the returned property had already affected the purchase value of the repossessed property downward and, accordingly, was reflected in the balance calculation. Additional recovery of fines for the same thing would have led to unjust enrichment of the lessor.'</blockquote><p>From the judgment of the Arbitration Court of Saint Petersburg and Leningrad Region in Case No. A56-17504/2024</p>"
+      },
+      {
+        "title": "Outcome",
+        "title_type": "h2",
+        "text": "<p>By judgment of the Arbitration Court of Saint Petersburg and Leningrad Region dated 27 February 2026, the lessor was ordered to pay RUB 4,576,161.25 as the balance of mutual obligations and RUB 36,490 in litigation costs. The total in favour of the client is RUB 4,612,651.25.</p>"
+      }
+    ],
+    "results_en": [
+      {
+        "label": "balance recovered in favour of the lessee",
+        "value": "4,576,161.25 ₽"
+      },
+      {
+        "label": "litigation costs shifted to the lessor",
+        "value": "36,490 ₽"
+      },
+      {
+        "label": "per day instead of 0.2% — penalty halved",
+        "value": "0.1%"
+      },
+      {
+        "label": "maximum amount of each fine",
+        "value": "5,000 ₽"
+      }
+    ],
+    "cta_title_en": "Has your lessor terminated the contract and sent a calculation saying you still owe them?",
+    "cta_text_en": "We verify balance calculations using the methodology of Plenum Resolution No. 17, reduce penalty sanctions under Article 333 of the Civil Code and recover from the lessor what rightfully belongs to you.",
+    "disclaimer_en": "The outcome described was achieved in a specific case and does not guarantee a similar result in other disputes: a court decision depends on the circumstances of each case. This material is for informational purposes only and is not a public offer or a guarantee of outcome (Article 9.1 of the Federal Law \"On Advertising\")."
+  },
+  "unfair-lease-termination-clause": {
+    "category_en": "Case law · Leasing",
+    "title_en": "'You signed our General Terms' is not an argument: the court declared the lessor's formula an unfair contract term",
+    "subtitle_en": "Case No. A40-169730/2025: after a Geely Monjaro was written off, the leasing company calculated the balance using its internal formula and returned RUB 527,000 to the client instead of RUB 1.5 million. The court recalculated everything from scratch",
+    "excerpt_en": "A leased car was written off — the insurer paid the lessor RUB 3,995,000. The leasing company then applied its own 'contract termination amount' formula from the General Terms and transferred RUB 527,000 to the client. It looks like standard routine: you signed the contract — calculate under the contract. But we argued that the formula itself was an unfair contract term; the court agreed and recalculated the balance using the methodology of Plenum Resolution No. 17. The outcome — another RUB 943,402.32 in favour of our client, plus costs.",
+    "court_en": "Arbitration Court of the City of Moscow",
+    "content_en": [
+      {
+        "title": "Facts: loss of the car, an insurance payout — and the lessor's 'generosity'",
+        "title_type": "h2",
+        "text": "<p>Our client leased a Geely Monjaro under a contract dated 18 July 2023. In December 2024, constructive total loss of the vehicle occurred: the insurance company found repairs inexpedient and paid the lessor an insurance indemnity of RUB 3,995,000.</p><p>Having received the insurance proceeds, the lessor terminated the contract and sent the client its own balance calculation — using the formula in Clause 5.6 of the General Leasing Terms. Under that calculation, the client was entitled to RUB 527,000.93. The sum was transferred — and in the lessor's version, that was the end of the story.</p><p>Our verification of the calculation showed that unjust enrichment on the lessor's side amounted to RUB 1,470,403.25. Taking account of the RUB 527,000.93 already paid, we filed a court claim for RUB 943,402.32.</p>"
+      },
+      {
+        "title": "Why the General Terms formula is flawed",
+        "title_type": "h2",
+        "text": "<p>The 'contract termination amount' in Clause 5.6 of the General Leasing Terms effectively replaced the remaining financing balance with the scheduled early buyout price. The significance of the discrepancy is simple: upon termination, the leasing company found itself in a more advantageous position than under normal performance of the contract. Moreover, the formula ignored lease payments actually made — whereas their sum together with proceeds from the sale of the leased asset is what should be compared with the financing provided.</p><p>The client's position rested on four propositions:</p><ul><li>the formula in the General Terms is opaque and ignores payments actually made;</li><li>the 'contract termination amount' changes the economics of the deal so that termination is more profitable for the lessor than performance;</li><li>the General Terms are standard terms to which the client adhered as the weaker party (Article 428 of the Civil Code) and could not influence;</li><li>the correct method is balance calculation under the Resolution of the Plenum of the Supreme Arbitration Court of 14 March 2014 No. 17, which excludes unjust enrichment of either party.</li></ul>"
+      },
+      {
+        "title": "The lessor's position",
+        "title_type": "h2",
+        "text": "<p>The defendant insisted that applying Clause 5.6 of the General Terms had been agreed by the parties. If, however, calculation under the Plenum No. 17 methodology were used, its counter-calculation produced a balance of RUB 1,217,431.76, of which RUB 527,000.93 had already been paid — leaving RUB 690,430.83. On top of that, the lessor demanded that 'losses' of RUB 267,591.67 be included — VAT arising from transferring salvageable remnants to the insurer.</p><p>The court sided with the client on every fundamental issue.</p>"
+      },
+      {
+        "title": "Clause 5.6 of the General Terms — an unfair term that must not be applied",
+        "title_type": "h3",
+        "text": "<p>The court found the condition manifestly burdensome for the weaker party, citing paragraph 9 of the Resolution of the Plenum of the Supreme Arbitration Court of 14 March 2014 No. 16 'On Freedom of Contract and Its Limits', rulings of the Judicial Panel for Economic Disputes of the Supreme Court of 16 August 2022 No. 305-ES22-7116, 1 September 2022 Nos. 305-ES22-2207 and 305-ES22-2212, Supreme Court ruling of 27 December 2021 No. 305-ES21-17954, and paragraph 28 of the Supreme Court Review of judicial practice on leasing disputes dated 27 October 2021.</p><blockquote>'A contractual condition that turns termination of the contract into a means of profit for the leasing company contradicts subparagraphs 3–4 of Article 1 of the Civil Code and is not subject to application.'</blockquote><p>From the judgment of the Arbitration Court of the City of Moscow in Case No. A40-169730/2025</p>"
+      },
+      {
+        "title": "Balance calculation — using the Plenum No. 17 methodology",
+        "title_type": "h3",
+        "text": "<p>The court itself carried out the calculation for all components of the balance of performance:</p><table><tr><th>Indicator</th><th>Amount</th></tr><tr><td>Amount of financing</td><td>RUB 3,901,000.00</td></tr><tr><td>Fee for financing (9.98% per annum, 636 days)</td><td>RUB 678,376.42</td></tr><tr><td>Lessor's losses</td><td>RUB 0.00</td></tr><tr><td>Lease payments made by the lessee (excluding advance)</td><td>RUB 2,075,176.95</td></tr><tr><td>Insurance indemnity</td><td>RUB 3,995,000.00</td></tr><tr><td>Balance previously paid</td><td>RUB 527,000.93</td></tr><tr><td>Total balance in favour of the lessee</td><td>RUB 963,799.60</td></tr></table><p>Because a court may not go beyond the scope of the claims asserted, RUB 943,402.32 was awarded — exactly the amount claimed. Note that the Plenum No. 17 methodology yielded more for the lessee than it had requested.</p>"
+      },
+      {
+        "title": "VAT on salvage — not losses of the lessor",
+        "title_type": "h3",
+        "text": "<p>The lessor's demand to include RUB 267,591.67 of VAT from the transfer of salvageable remnants to the insurer was rejected by the court for three reasons:</p><ul><li>the lessor's tax costs under normal contract performance are already covered by the financing fee;</li><li>shifting their separate reimbursement onto the lessee means allowing double recovery of the same costs;</li><li>a causal link between the lessee's actions and the lessor's tax losses was not proven (Article 65 of the Arbitration Procedure Code).</li></ul><p>This position relies on paragraph 22 of the Supreme Court Review on leasing disputes of 27 October 2021 and Supreme Court ruling No. 305-ES23-12470 of 10 October 2023.</p>"
+      },
+      {
+        "title": "Outcome",
+        "title_type": "h2",
+        "text": "<p>By judgment of the Arbitration Court of the City of Moscow dated 16 January 2026, the claims were granted in full: unjust enrichment of RUB 943,402.32 and state duty of RUB 52,170.10 were recovered. The total in favour of the client is RUB 995,572.42.</p>"
+      }
+    ],
+    "results_en": [
+      {
+        "label": "unjust enrichment recovered",
+        "value": "943,402.32 ₽"
+      },
+      {
+        "label": "state duty shifted to the lessor",
+        "value": "52,170.10 ₽"
+      },
+      {
+        "label": "claim granted in full",
+        "value": "100%"
+      }
+    ],
+    "cta_title_en": "Do you disagree with the balance calculation sent by the lessor?",
+    "cta_text_en": "We will verify the calculation, assess the prospects of the dispute and protect your interests in court — before the limitation period expires.",
+    "disclaimer_en": "The outcome described was achieved in a specific case and does not guarantee a similar result in other disputes: a court decision depends on the circumstances of each case. This material is for informational purposes only and is not a public offer or a guarantee of outcome (Article 9.1 of the Federal Law \"On Advertising\")."
+  },
+  "torg-13-supply-documents": {
+    "category_en": "Case law · Supply and document flow",
+    "title_en": "An 'internal' TOR G-13 delivery note became proof of a RUB 3.9 million supply. And the supplier lost RUB 1.5 million because of a stranger's signature",
+    "subtitle_en": "Case No. A09-11036/2020: one disputed supply — two mirror-image lessons on primary documents and authority to accept goods",
+    "excerpt_en": "A gravel supplier and buyer had cooperated for years: turnover exceeded RUB 1.1 billion. Then the buyer stopped paying for part of the supplies — and the dispute split into two questions, each deciding the fate of its own group of documents. On one question, courts at three instances sided with the supplier and awarded RUB 3.9 million under 'internal' TOR G-13 notes. On the other, they denied RUB 1.5 million because the goods had been received by persons without authority. What makes this case unique is that both lines are ready-made lessons for sellers and buyers alike.",
+    "court_en": "Arbitration Court of Bryansk Region; Twentieth Arbitration Court of Appeal; Arbitration Court of the Central District",
+    "content_en": [
+      {
+        "title": "Facts: long-term supply that stopped adding up",
+        "title_type": "h2",
+        "text": "<p>In 2017, a supplier and a buyer concluded a gravel supply contract for construction sites. Their relationship lasted for years: orders, specifications, truckloads, check-weighing, universal transfer documents (UPD) and delivery notes. When part of the payments stopped, it emerged that the parties understood even how deliveries were documented differently.</p><p>The dispute split into two groups of claims.</p><p><strong>Group 1. TOR G-13 delivery notes — RUB 3,892,920.</strong> Forty-one notes from December 2018 to September 2020, signed by representatives of both parties and stamped with seals of both organizations. The buyer disputed the very possibility of using that form: supposedly, TOR G-13 is a document for internal transfer of assets within one organization, and all goods under these notes had already been recorded in previously paid UPDs.</p><p><strong>Group 2. UPD Nos. 446 and 447 — RUB 1,534,796.42.</strong> Goods received under transport waybills by persons who were not employees of the buyer and had no proven authority to accept deliveries. Throughout the proceedings, the court was never even able to establish the identity of one of the signatories.</p>"
+      },
+      {
+        "title": "TOR G-13 as a primary document: content beats form",
+        "title_type": "h2",
+        "text": "<p>At first glance, the buyer's argument sounded convincing: the TOR G-13 form has historically been used to record movements of assets inside a single organization. Witnesses for the buyer — its former employees — confirmed that the notes were drawn up as 'top-up deliveries' against volumes already recorded in UPDs, to reflect shortages discovered during check-weighing.</p><p>The courts at all three instances answered in the same way — and this is the most valuable part of the case.</p><p><strong>Since 2013, standardized forms have not been mandatory.</strong> After Federal Law No. 402-FZ 'On Accounting' came into force, business entities themselves choose the forms used to document facts of economic activity. The only requirement is that the mandatory details of a primary accounting document be present (Part 2 of Article 9 of Law No. 402-FZ).</p><p><strong>These notes had those details.</strong> Date and number, information about the parties, name and quantity of goods, signatures of both organizations' representatives with transcripts, and impressions of both seals. The price was calculated from the UPDs referenced by the notes. The courts concluded: these were independent documents confirming transfer of goods between counterparties, not movement within one organization.</p><p><strong>The 'double accounting' argument failed against the supplier.</strong> The court pointed out that if the volumes in TOR G-13 had genuinely been included in already paid UPDs, the UPDs themselves would have recorded partial delivery. There was nothing of the sort. The weighing log relied on by the buyer had not been preserved by it. The non-conformity reports provided for by the contract had not been drawn up. And preparing two primary documents for one transaction in parallel has no economic sense and is not envisaged by law.</p><blockquote>'In signing the TOR G-13 notes and certifying them with the impression of its seal, the defendant could not fail to understand the legal consequences of such actions.'</blockquote><p>From the courts' findings in Case No. A09-11036/2020</p>"
+      },
+      {
+        "title": "Acceptance without authority: the cost of a mistake — RUB 1.5 million",
+        "title_type": "h2",
+        "text": "<p>The second group of claims was lost — and instructively so. The transport waybills for supplies later formalized by UPD Nos. 446 and 447 were signed by two individuals. Neither was an employee of the buyer, neither held a power of attorney, and the waybills bore neither the buyer's seal nor details of any such power of attorney.</p><p>The supplier built its defence on paragraph 2 of Clause 1 of Article 182 of the Civil Code — authority that 'was apparent from the circumstances': the person was on the buyer's site performing work there, and therefore could accept goods. The courts rejected that argument for three reasons:</p><ul><li><strong>Presence on the premises is not authority.</strong> Being on a site, including holding a valid site pass, does not by itself prove representative authority. Indicators of affiliation with the organization are required: job duties, position, a power of attorney or an appointment order.</li><li><strong>Being at a site does not mean belonging to its owner.</strong> Thirty-one contractor organizations worked at the construction site. The fact that many people are on site does not mean any of them has the right to create monetary obligations for the buyer.</li><li><strong>The duty of verification lies with the supplier.</strong> Under Clause 1 of Article 312 of the Civil Code, when handing over goods a supplier must ensure that a proper recipient accepts them and bears the risk of failing to make that requirement. The court expressly placed all risks of careless conduct on the supplier.</li></ul><p>The identity of one signatory could not be established even in court: the parties did not have his full personal details, making it impossible to request information from pension funds. The second signatory turned out to be a general labourer in a contractor's crew — more than three dozen organizations worked on that site. The supplier was left with no evidence of delivery and unloading for the buyer itself.</p>"
+      },
+      {
+        "title": "Cassation: repeating the same objections louder does not work",
+        "title_type": "h2",
+        "text": "<p>In its cassation complaint the buyer brought the very same arguments about the notes' 'wrong form'. The Arbitration Court of the Central District pointed out that those issues had already been examined in two instances and received proper legal assessment. Disagreement with the assessment of evidence is not a ground for reversal: reassessing evidence is not within cassation's competence (Article 286 of the Arbitration Procedure Code).</p><p>The cassation court separately rejected the argument of abuse of right by the supplier: amending the VAT return for Q4 2020 to reflect the disputed UPDs was performance of a tax obligation, not bad-faith conduct.</p>"
+      },
+      {
+        "title": "Outcome",
+        "title_type": "h2",
+        "text": "<p>The first-instance judgment was upheld on appeal and cassation. The buyer was ordered to pay the debt of RUB 3,892,920 and litigation costs of RUB 65,203. The cassation complaint was dismissed.</p>"
+      },
+      {
+        "title": "What this case means for your business",
+        "title_type": "h2",
+        "text": "<ul><li><strong>A document's form matters, but details decide.</strong> After 2013, 'the wrong form' is not an argument. TOR G-13, long regarded as a form for internal transfers, was recognized by the courts as full-fledged evidence of inter-company delivery — because it contained all mandatory details and the seals of both parties. But there is a flip side to the same coin: by signing any document and affixing a seal, you accept its consequences.</li><li><strong>Oral agreements on a 'special procedure' for document flow are worthless.</strong> Fix such procedures in writing in the contract or a supplementary agreement. No written agreement — no argument.</li><li><strong>The supplier bears the risk of handing goods to the wrong person.</strong> The costliest part of the case was the RUB 1.5 million the supplier could not recover. A contractor's labourer on a customer's site is not the customer's representative. Presence at unloading is not authority. Check powers of attorney and insist on the buyer's seal on acceptance documents.</li><li><strong>Keeping primary documents is not a formality, but a shield.</strong> The buyer referred to a weighing log and an optical disc with primary records — but the log was not preserved and the disc had been returned as empty back in 2021. That deprived the buyer of the ability to prove its own version.</li><li><strong>Losing arguments do not get stronger on the third round.</strong> Cassation does not review assessments of evidence. If your position rests on 'I disagree with how the evidence was assessed', the complaint will die in the very first supervisory instance — and you will pay litigation costs for it.</li></ul>"
+      }
+    ],
+    "results_en": [
+      {
+        "label": "recovered under TOR G-13 notes",
+        "value": "3,892,920 ₽"
+      },
+      {
+        "label": "litigation costs shifted to the buyer",
+        "value": "65,203 ₽"
+      },
+      {
+        "label": "denied under UPD — deliveries accepted by unauthorized persons",
+        "value": "1,534,796.42 ₽"
+      }
+    ],
+    "cta_title_en": "Is a counterparty not paying for delivered goods — or do you yourself doubt your acceptance documents?",
+    "cta_text_en": "We work on both sides of supply disputes: restoring the evidentiary value of primary documents, verifying the authority of persons receiving goods, assessing recovery prospects and protecting interests at every stage — from a demand letter to cassation.",
+    "disclaimer_en": "The outcome described was achieved in a specific case and does not guarantee a similar result in other disputes: a court decision depends on the circumstances of each case. This material is for informational purposes only and is not a public offer or a guarantee of outcome (Article 9.1 of the Federal Law \"On Advertising\")."
+  },
+  "tax-dispute-gift-usn": {
+    "category_en": "Case law · Tax disputes",
+    "title_en": "The tax authority assessed simplified tax on gifted real estate — the higher tax body cancelled the decision in full",
+    "subtitle_en": "Gift of a non-residential building to an entrepreneur under the simplified tax system from their parents: a complaint to the Interdistrict Inspectorate of the Federal Tax Service for the Central Federal District recovered RUB 233,334 without going to court",
+    "excerpt_en": "A sole proprietor under the simplified tax system ('income') received a non-residential building from their parents as a gift and used it in their business. The regional tax authority assessed additional tax and a fine after a desk audit. Grand Consulting Group prepared a complaint to the Interdistrict Inspectorate of the Federal Tax Service for the Central Federal District — and the decision imposing liability was cancelled in full, without applying to court.",
+    "court_en": "Interdistrict Inspectorate of the Federal Tax Service of Russia for the Central Federal District",
+    "content_en": [
+      {
+        "title": "Facts of the case",
+        "title_type": "h2",
+        "text": "<p>The sole proprietor uses the simplified taxation system (STS, 'income') and carries on several business activities, including activities connected with non-residential real estate (leasing, brokerage in purchase and sale). In early 2024, the entrepreneur received shares of a non-residential building as a gift from their parents under a gift agreement.</p><p>The regional tax authority conducted a desk audit of the original 2024 STS return and concluded that because the individual was a businessperson and the gifted non-residential building was used in business by purpose, the gift income should be taxed under the STS.</p><p>Following the audit, a decision on liability was issued:</p><table><tr><th>Assessment</th><th>Amount</th></tr><tr><td>Additional STS tax assessed</td><td>RUB 194,445</td></tr><tr><td>Fine (paragraph 1 of Article 122 of the Tax Code)</td><td>RUB 38,889</td></tr><tr><td>Total</td><td>RUB 233,334</td></tr></table>"
+      },
+      {
+        "title": "Positions of the parties",
+        "title_type": "h2",
+        "text": "<p><strong>The tax authority's position.</strong> The property was originally intended for entrepreneurial activity rather than personal consumption. Receiving such property free of charge constitutes non-operating income under paragraph 8 of Article 250 of the Tax Code, which must be included in the STS tax base at market value.</p><p><strong>The position of Grand Consulting Group (complaint to the Interdistrict Tax Inspectorate for the Central Federal District).</strong> The tax authority failed to take account of a special rule — paragraph 18.1 of Article 217 of the Tax Code: income received by gift is exempt from taxation where the donor and recipient are family members and/or close relatives. Parents are close relatives under the Family Code of the Russian Federation. In support of this position, we relied on a position of the Supreme Court of the Russian Federation formed literally just a few months before filing the complaint.</p>"
+      },
+      {
+        "title": "A gift between close relatives is not entrepreneurial in nature",
+        "title_type": "h3",
+        "text": "<p>The decisive argument was a reference to Ruling of the Judicial Panel for Economic Disputes of the Supreme Court of the Russian Federation dated 17 April 2026 No. 309-ES24-21782, which formulates a fundamental conclusion: gift relationships between family members and/or close relatives by their nature do not and cannot presuppose an economic (entrepreneurial) character of the transaction between donor and recipient, because ownership of the property changes hands while remaining within a circle of persons linked by close kinship.</p>"
+      },
+      {
+        "title": "The principle of tax equality",
+        "title_type": "h3",
+        "text": "<p>The Interdistrict Tax Inspectorate noted that, given the gratuitous nature of a gift and the absence of economic benefit to the donor, sole proprietors must not be placed in a worse position than other recipients — individuals exempt from tax under paragraph 18.1 of Article 217 of the Tax Code. This follows from the principles of tax equality and neutrality enshrined in Rulings of the Constitutional Court of the Russian Federation Nos. 18-P (2012), 33-P (2012) and 10-P (2019).</p>"
+      },
+      {
+        "title": "Family relationship not disputed",
+        "title_type": "h3",
+        "text": "<p>During the audit, the tax authority neither disputed nor refuted the close family relationship between the donors and the recipient. Accordingly, the ground for applying the exemption under paragraph 18.1 of Article 217 of the Tax Code was confirmed.</p>"
+      },
+      {
+        "title": "Final position",
+        "title_type": "h3",
+        "text": "<p>Income of an STS sole proprietor received as a gift of real property from close relatives — even property used in business activity — is subject to taxation taking paragraph 18.1 of Article 217 of the Tax Code into account, that is, it is exempt from tax.</p>"
+      },
+      {
+        "title": "Outcome",
+        "title_type": "h2",
+        "text": "<p>By decision of the Interdistrict Inspectorate of the Federal Tax Service for the Central Federal District dated 8 September 2026, the regional tax authority's liability decision was cancelled in full: the additional STS tax of RUB 194,445 and the fine of RUB 38,889 were annulled. Amount saved: RUB 233,334.</p>"
+      },
+      {
+        "title": "Why this case matters",
+        "title_type": "h2",
+        "text": "<p>This case clearly shows how timely challenge of a tax authority decision — without going to court — can protect a taxpayer's rights in full.</p><p>Regional tax authorities often classify a gift of real estate to a sole proprietor as entrepreneurial income taxable under the STS if the asset is formally used in a business. However, the nature of a transaction is determined by the nature of the relationship between the parties, not by the purpose of the property. A gift between close relatives is a family transfer of assets, not a business operation.</p><p>The Supreme Court Ruling of 17 April 2026 No. 309-ES24-21782 confirmed this approach at the level of the highest judicial instance, and Grand Consulting Group promptly applied it in the client's interests.</p>"
+      }
+    ],
+    "results_en": [
+      {
+        "label": "assessments cancelled in full",
+        "value": "233,334 ₽"
+      },
+      {
+        "label": "court hearings — everything resolved through out-of-court appeal",
+        "value": "0"
+      },
+      {
+        "label": "tax authority decision overturned",
+        "value": "100%"
+      }
+    ],
+    "cta_title_en": "Have you received a tax assessment decision that you believe is unlawful?",
+    "cta_text_en": "Do not wait for the appeal deadlines to expire. We will analyze the situation, prepare a well-drafted complaint and work to have it upheld.",
+    "disclaimer_en": "The outcome described was achieved in a specific case and does not guarantee a similar result in other disputes: a court decision depends on the circumstances of each case. This material is for informational purposes only and is not a public offer or a guarantee of outcome (Article 9.1 of the Federal Law \"On Advertising\")."
+  }
+}

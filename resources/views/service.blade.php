@@ -1,10 +1,10 @@
 @extends('layouts.all')
 
-@section('title', $title)
-@section('description', $description)
+@section('title', $title ?? '')
+@section('description', $description ?? '')
 
 @section('main')
-    <x-page-header :title="$service->title" />
+    <x-page-header :title="$service->translated('title')" />
 
     <section class="breadcrumbs_section">
         <div class="container">
@@ -14,17 +14,17 @@
 
     <section class="service-page">
         <div class="container">
-            @if ($service->short_description)
-                <p>{{ $service->short_description }}</p>
+            @if ($service->translated('short_description'))
+                <p>{{ $service->translated('short_description') }}</p>
             @endif
-            @if ($service->description)
+            @if ($service->translated('description'))
                 <div class="service-description">
-                    {{ $service->description }}
+                    {{ $service->translated('description') }}
                 </div>
             @endif
-            @if ($service->sections)
+            @if ($service->translatedArray('sections'))
                 <div class="service-sections">
-                    @foreach ($service->sections as $section)
+                    @foreach ($service->translatedArray('sections') as $section)
                         <div class="service-section">
                             @if (isset($section['title']))
                                 <h2>{{ $section['title'] }}</h2>

@@ -19,6 +19,11 @@ class PageController extends Controller
 
         $template = (View::exists($page->template)) ? $page->template : 'page.page';
 
-        return view($template, ['page' => $page]);
+        request()->attributes->set('translation_complete', $page->hasEnglishTranslation('title', 'description'));
+
+        return view($template, [
+            'page' => $page,
+            'title' => $page->translated('title'),
+        ]);
     }
 }

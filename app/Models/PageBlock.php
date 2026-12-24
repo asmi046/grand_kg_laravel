@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEnglishTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -21,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class PageBlock extends Model
 {
+    use HasEnglishTranslations;
     use HasFactory;
 
     public const string PAGE_ABOUT = 'about';
@@ -45,6 +47,9 @@ class PageBlock extends Model
         'image',
         'image2',
         'is_active',
+        'title_en',
+        'subtitle_en',
+        'content_en',
     ];
 
     /**
@@ -54,6 +59,7 @@ class PageBlock extends Model
     {
         return [
             'content' => 'array',
+            'content_en' => 'array',
             'is_active' => 'boolean',
         ];
     }

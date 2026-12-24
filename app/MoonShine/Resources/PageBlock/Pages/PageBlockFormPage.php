@@ -12,6 +12,8 @@ use MoonShine\Contracts\UI\FieldContract;
 use MoonShine\Laravel\Pages\Crud\FormPage;
 use MoonShine\UI\Components\Layout\Box;
 use MoonShine\UI\Components\Layout\Flex;
+use MoonShine\UI\Components\Tabs;
+use MoonShine\UI\Components\Tabs\Tab;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Image;
 use MoonShine\UI\Fields\Json;
@@ -48,6 +50,19 @@ final class PageBlockFormPage extends FormPage
                 ]),
 
                 ...$this->fieldsForKey($page, $key),
+
+                Tabs::make([
+                    Tab::make('English', [
+                        Text::make('Надзаголовок (EN)', 'subtitle_en'),
+                        Text::make('Заголовок (EN)', 'title_en'),
+                        Json::make('Тексты (EN)', 'content_en->texts')
+                            ->fields([Textarea::make('Текст', 'text')])->creatable()->removable(),
+                        Json::make('Кнопка (EN)', 'content_en->button')
+                            ->fields([Text::make('Подпись', 'label'), Text::make('Ссылка', 'url')]),
+                        Json::make('Фотографии — alt (EN)', 'content_en->images')
+                            ->fields([Text::make('Изображение (путь)', 'image'), Text::make('Alt', 'alt')])->creatable()->removable(),
+                    ]),
+                ]),
 
                 Flex::make([
                     Switcher::make('Активен', 'is_active'),
@@ -98,6 +113,9 @@ final class PageBlockFormPage extends FormPage
             'subtitle' => ['nullable', 'string'],
             'content' => ['nullable', 'array'],
             'is_active' => ['boolean'],
+            'title_en' => ['nullable', 'string'],
+            'subtitle_en' => ['nullable', 'string'],
+            'content_en' => ['nullable', 'array'],
         ];
     }
 }

@@ -14,6 +14,8 @@ class AboutController extends Controller
             ->get()
             ->keyBy('key');
 
+        request()->attributes->set('translation_complete', $blocks->every(fn (PageBlock $block): bool => $block->hasEnglishTranslation('title')));
+
         return view('about', [
             'blocks' => $blocks,
         ]);

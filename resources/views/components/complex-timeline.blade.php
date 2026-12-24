@@ -1,5 +1,5 @@
 @props([
-    'eyebrow' => 'Комплекс',
+    'eyebrow' => __('Комплекс'),
     'title' => '',
     'section' => 'complex',
     'stages' => [],
@@ -23,7 +23,7 @@
                         @endif
 
                         @if(!empty($stage['items']))
-                            <p class="complex-stage-label">{{ $stage['items_label'] ?? 'Что делаем' }}</p>
+                            <p class="complex-stage-label">{{ $stage['items_label'] ?? __('Что делаем') }}</p>
                             <ul class="complex-stage-list">
                                 @foreach($stage['items'] as $item)
                                     <li>{{ $item }}</li>

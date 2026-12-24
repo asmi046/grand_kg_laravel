@@ -2,13 +2,13 @@
     <Transition name="fade">
         <div v-if="loading || company" class="popup_wrapper company-popup-wrapper" @click.self="close">
             <div class="popup company-popup" role="dialog" aria-modal="true"
-                :aria-label="company ? company.title : 'Загрузка данных компании'">
-                <button v-if="company" type="button" class="popup__close company-popup__close" aria-label="Закрыть"
+                :aria-label="company ? company.title : t('Загрузка данных компании', 'Loading company data')">
+                <button v-if="company" type="button" class="popup__close company-popup__close" :aria-label="t('Закрыть', 'Close')"
                     @click="close">
                     <svg class="sprite_icon"><use xlink:href="#icon-close"></use></svg>
                 </button>
 
-                <p v-if="loading" class="company-popup__loading">Загрузка данных…</p>
+                <p v-if="loading" class="company-popup__loading">{{ t('Загрузка данных…', 'Loading data…') }}</p>
 
                 <template v-else-if="company">
                     <div class="company-popup__logo">
@@ -18,21 +18,21 @@
 
                     <h3 class="company-popup__title">{{ company.title }}</h3>
 
-                    <span v-if="company.is_own_project" class="company-popup__badge">Собственный проект</span>
+                    <span v-if="company.is_own_project" class="company-popup__badge">{{ t('Собственный проект', 'Own project') }}</span>
 
                     <dl class="company-popup__meta">
                         <div v-if="company.region" class="company-popup__row">
-                            <dt>Регион</dt>
+                            <dt>{{ t('Регион', 'Region') }}</dt>
                             <dd>{{ company.region }}</dd>
                         </div>
                         <div v-if="company.years" class="company-popup__row">
-                            <dt>Период работы</dt>
+                            <dt>{{ t('Период работы', 'Working period') }}</dt>
                             <dd>{{ company.years }}</dd>
                         </div>
                     </dl>
 
                     <div v-if="company.sections.length" class="company-popup__group">
-                        <p class="company-popup__group-title">Разделы</p>
+                        <p class="company-popup__group-title">{{ t('Разделы', 'Sections') }}</p>
                         <ul class="company-popup__list">
                             <li v-for="section in company.sections" :key="section.url">
                                 <a :href="section.url">{{ section.title }}</a>
@@ -41,7 +41,7 @@
                     </div>
 
                     <div v-if="company.subsections.length" class="company-popup__group">
-                        <p class="company-popup__group-title">Услуги</p>
+                        <p class="company-popup__group-title">{{ t('Услуги', 'Services') }}</p>
                         <ul class="company-popup__list">
                             <li v-for="subsection in company.subsections" :key="subsection.url">
                                 <a :href="subsection.url">{{ subsection.title }}</a>
@@ -50,7 +50,7 @@
                     </div>
 
                     <a v-if="company.url" class="button company-popup__site" :href="company.url" target="_blank"
-                        rel="noopener">Сайт компании</a>
+                        rel="noopener">{{ t('Сайт компании', 'Company website') }}</a>
                 </template>
             </div>
         </div>
@@ -58,6 +58,9 @@
 </template>
 
 <script setup>
+const isEnglish = window.Laravel?.locale === 'en';
+const t = (ru, en) => (isEnglish ? en : ru);
+
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import axios from 'axios';
 

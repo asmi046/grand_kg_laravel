@@ -4,6 +4,7 @@ use App\Models\Contact;
 use App\Models\ContentBlock;
 use App\Services\SeoServices;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Route;
 
 if (! function_exists('seo_data')) {
     function seo_data(?string $ogImg = null): SeoServices
@@ -69,7 +70,9 @@ if (! function_exists('content_block')) {
 if (! function_exists('contact')) {
     function contact(string $name): ?string
     {
-        return Contact::allFromCacheName()->get($name)?->value;
+        $contact = Contact::allFromCacheName()->get($name);
+
+        return $contact?->translated('value');
     }
 }
 
@@ -89,5 +92,55 @@ if (! function_exists('telegram_chat_link')) {
         }
 
         return 'https://t.me/'.ltrim($username, '@');
+    }
+}
+
+if (! function_exists('localized_route')) {
+    function localized_route(string $name, mixed $parameters = [], bool $absolute = true): string
+    {
+        if (app()->getLocale() === 'en' && Route::has('en.'.$name)) {
+            $name = 'en.'.$name;
+        }
+
+        return route($name, $parameters, $absolute);
+    }
+}
+
+if (! function_exists('localized_url')) {
+    function localized_url(string $url): string
+    {
+        if ($url === '' || ! str_starts_with($url, '/') || str_starts_with($url, '//')) {
+            return $url;
+        }
+
+        $parts = preg_split('/([?#])/', $url, 2, PREG_SPLIT_DELIM_CAPTURE);
+        $path = '/'.ltrim($parts[0] ?? '/', '/');
+        $suffix = isset($parts[1]) ? $parts[1].($parts[2] ?? '') : '';
+
+        if (app()->getLocale() === 'en') {
+            $path = $path === '/' ? '/en' : '/en'.$path;
+        }
+
+        return $path.$suffix;
+    }
+}
+
+if (! function_exists('alternate_locale_url')) {
+    function alternate_locale_url(string $locale): string
+    {
+        $path = trim(request()->path(), '/');
+        if ($path === 'en') {
+            $path = '';
+        } elseif (str_starts_with($path, 'en/')) {
+            $path = substr($path, 3);
+        }
+
+        $targetPath = $locale === 'en'
+            ? '/en'.($path !== '' ? '/'.$path : '')
+            : '/'.($path !== '' ? $path : '');
+
+        $query = request()->getQueryString();
+
+        return $targetPath.($query ? '?'.$query : '');
     }
 }

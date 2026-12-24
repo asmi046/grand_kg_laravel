@@ -15,7 +15,7 @@
 @endphp
 
 @if($groups->isNotEmpty())
-    <nav class="alpha-index-nav" aria-label="Алфавитный указатель портфолио">
+    <nav class="alpha-index-nav" aria-label="{{ __('Алфавитный указатель портфолио') }}">
         @foreach($groups as $letter => $items)
             <a class="alpha-index-nav__link" href="#portfolio-{{ $loop->index }}">{{ $labels[$letter] ?? $letter }}</a>
         @endforeach
@@ -29,8 +29,8 @@
                 <ul class="alpha-index__companies">
                     @foreach($items as $company)
                         <li class="alpha-index__company">
-                            <a class="alpha-index__company-link" href="{{ route('company.show', $company) }}"
-                                data-company-url="{{ route('company.show', $company) }}"
+                            <a class="alpha-index__company-link" href="{{ localized_route('company.show', $company) }}"
+                                data-company-url="{{ localized_route('company.show', $company) }}"
                                 data-company-id="{{ $company->id }}">{{ $company->title }}</a>
                         </li>
                     @endforeach

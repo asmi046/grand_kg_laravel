@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEnglishTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -11,6 +12,7 @@ use Illuminate\Support\Str;
 
 class AuthorSection extends Model
 {
+    use HasEnglishTranslations;
     use HasFactory;
 
     protected $fillable = [
@@ -21,6 +23,8 @@ class AuthorSection extends Model
         'img',
         'icon',
         'order',
+        'title_en',
+        'description_en',
     ];
 
     protected static function booted(): void
@@ -39,7 +43,7 @@ class AuthorSection extends Model
 
     public function getUrlAttribute(): string
     {
-        return url('/avtor/'.$this->slug);
+        return url(localized_url('/avtor/'.$this->slug));
     }
 
     public function subsections(): HasMany

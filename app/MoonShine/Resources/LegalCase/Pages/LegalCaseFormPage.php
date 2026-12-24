@@ -107,6 +107,35 @@ final class LegalCaseFormPage extends FormPage
                         Textarea::make('Текст CTA-блока', 'cta_text'),
                         Textarea::make('Дисклеймер', 'disclaimer')->customAttributes(['rows' => 3]),
                     ]),
+
+                    Tab::make('English', [
+                        Text::make('Title (H1)', 'title_en'),
+                        Textarea::make('Subtitle', 'subtitle_en'),
+                        Text::make('Category', 'category_en'),
+                        Textarea::make('Excerpt', 'excerpt_en')->required(false),
+                        Text::make('Court / authority', 'court_en'),
+                        Json::make('Result figures', 'results_en')
+                            ->fields([
+                                Text::make('Value', 'value'),
+                                Text::make('Label', 'label'),
+                            ])
+                            ->creatable()
+                            ->removable(),
+                        Json::make('Content blocks (English)', 'content_en')
+                            ->fields([
+                                Text::make('Title', 'title'),
+                                Select::make('Title type', 'title_type')
+                                    ->options(LegalCase::TITLE_TYPES)
+                                    ->default('h2'),
+                                TinyMce::make('Text (HTML)', 'text')->locale('en'),
+                            ])
+                            ->creatable()
+                            ->removable()
+                            ->vertical(),
+                        Text::make('CTA title', 'cta_title_en'),
+                        Textarea::make('CTA text', 'cta_text_en'),
+                        Textarea::make('Disclaimer', 'disclaimer_en')->customAttributes(['rows' => 3]),
+                    ]),
                 ]),
             ]),
         ];
@@ -132,6 +161,21 @@ final class LegalCaseFormPage extends FormPage
             'results' => ['nullable', 'array'],
             'results.*.value' => ['nullable', 'string'],
             'results.*.label' => ['nullable', 'string'],
+            'title_en' => ['nullable', 'string'],
+            'subtitle_en' => ['nullable', 'string'],
+            'category_en' => ['nullable', 'string'],
+            'excerpt_en' => ['nullable', 'string'],
+            'court_en' => ['nullable', 'string'],
+            'content_en' => ['nullable', 'array'],
+            'content_en.*.title' => ['nullable', 'string'],
+            'content_en.*.title_type' => ['nullable', Rule::in(array_keys(LegalCase::TITLE_TYPES))],
+            'content_en.*.text' => ['nullable', 'string'],
+            'results_en' => ['nullable', 'array'],
+            'results_en.*.value' => ['nullable', 'string'],
+            'results_en.*.label' => ['nullable', 'string'],
+            'cta_title_en' => ['nullable', 'string'],
+            'cta_text_en' => ['nullable', 'string'],
+            'disclaimer_en' => ['nullable', 'string'],
         ];
     }
 }

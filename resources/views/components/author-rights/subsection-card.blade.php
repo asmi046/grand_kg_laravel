@@ -10,5 +10,5 @@
         <span class="service-card-num">{{ $number ? str_pad((string) $number, 2, '0', STR_PAD_LEFT) : '' }}</span>
     </div>
     <h3>{{ $title }}</h3>
-    <a class="button button-outline service-link" href="{{ $slug }}">Подробнее</a>
+    <a class="button button-outline service-link" href="{{ $slug }}">{{ __('Подробнее') }}</a>
 </article>

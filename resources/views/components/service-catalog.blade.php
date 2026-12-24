@@ -1,5 +1,5 @@
 @props([
-    'eyebrow' => 'Услуги',
+    'eyebrow' => __('Услуги'),
     'title' => '',
     'badge' => '',
     'section' => 'service-catalog',

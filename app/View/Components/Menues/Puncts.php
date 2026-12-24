@@ -12,12 +12,9 @@ class Puncts extends Component
 {
     public array $puncts;
 
-    /**
-     * Create a new component instance.
-     */
     public function __construct(public string $name = 'Главное меню')
     {
-        $this->puncts = Cache::rememberForever('menu_'.$name, function () use ($name) {
+        $items = Cache::rememberForever('menu_'.$name, function () use ($name) {
             return Menu::query()
                 ->where('menu_name', $name)
                 ->whereNull('parent')
@@ -26,21 +23,38 @@ class Puncts extends Component
                 ->get()
                 ->map(fn (Menu $item): array => [
                     'title' => $item->title,
+                    'title_en' => $item->title_en,
                     'lnk' => $item->lnk,
                     'children' => $item->children
                         ->map(fn (Menu $child): array => [
                             'title' => $child->title,
+                            'title_en' => $child->title_en,
                             'lnk' => $child->lnk,
                         ])
                         ->all(),
                 ])
                 ->all();
         });
+
+        $mapItem = function (array $item) {
+            return [
+                'title' => app()->getLocale() === 'en' && filled($item['title_en']) ? $item['title_en'] : $item['title'],
+                'lnk' => localized_url($item['lnk']),
+                'children' => array_map($this->mapChild(...), $item['children'] ?? []),
+            ];
+        };
+
+        $this->puncts = array_map($mapItem, $items);
     }
 
-    /**
-     * Get the view / contents that represent the component.
-     */
+    private function mapChild(array $item): array
+    {
+        return [
+            'title' => app()->getLocale() === 'en' && filled($item['title_en']) ? $item['title_en'] : $item['title'],
+            'lnk' => localized_url($item['lnk']),
+        ];
+    }
+
     public function render(): View|Closure|string
     {
         return view('components.menues.puncts');

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEnglishTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,6 +12,7 @@ use Illuminate\Support\Str;
 
 class AuthorSubsection extends Model
 {
+    use HasEnglishTranslations;
     use HasFactory;
 
     protected $fillable = [
@@ -23,6 +25,8 @@ class AuthorSubsection extends Model
         'price',
         'cross_reference',
         'order',
+        'title_en',
+        'description_en',
     ];
 
     protected static function booted(): void
@@ -46,7 +50,7 @@ class AuthorSubsection extends Model
 
     public function getUrlAttribute(): string
     {
-        return url('/avtor/'.$this->slug);
+        return url(localized_url('/avtor/'.$this->slug));
     }
 
     /**
@@ -66,7 +70,7 @@ class AuthorSubsection extends Model
     {
         return $this->price === null
             ? null
-            : 'от '.number_format($this->price, 0, ',', ' ').' руб.';
+            : (app()->getLocale() === 'en' ? 'from ' : 'от ').number_format($this->price, 0, app()->getLocale() === 'en' ? '.' : ',', ' ').' '.(app()->getLocale() === 'en' ? 'RUB' : 'руб.');
     }
 
     /**

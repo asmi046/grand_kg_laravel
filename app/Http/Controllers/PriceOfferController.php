@@ -10,6 +10,8 @@ class PriceOfferController extends Controller
     {
         $priceOffers = PriceOffer::all();
 
+        request()->attributes->set('translation_complete', $priceOffers->every(fn (PriceOffer $offer): bool => $offer->hasEnglishTranslation('title')));
+
         return view('prices', compact('priceOffers'));
     }
 }

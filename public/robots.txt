@@ -1,2 +1,3 @@
 User-agent: *
 Disallow:
+Sitemap: https://grand-kg.ru/sitemap.xml

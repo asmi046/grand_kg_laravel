@@ -2,12 +2,14 @@
 
 namespace App\Models\Page;
 
+use App\Models\Concerns\HasEnglishTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Page extends Model
 {
+    use HasEnglishTranslations;
     use HasFactory;
 
     protected $fillable = [
@@ -19,6 +21,8 @@ class Page extends Model
         'description',
         'images',
         'files',
+        'title_en',
+        'description_en',
     ];
 
     protected $casts = [
