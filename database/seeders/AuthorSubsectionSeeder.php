@@ -306,16 +306,21 @@ class AuthorSubsectionSeeder extends Seeder
         }
 
         $this->executeWithReprepareRetry(function () use ($sectionIds, $seededSlugs): void {
-            AuthorSubsection::query()
-                ->whereIn('author_section_id', $sectionIds)
-                ->whereNotIn('slug', $seededSlugs)
-                ->delete();
+            $sectionIdsSql = implode(', ', array_map('intval', $sectionIds));
+            $quotedSlugs = array_map(fn (string $slug): string => $this->quoteSqlValue($slug), $seededSlugs);
+            $quotedUrls = array_map(fn (string $slug): string => $this->quoteSqlValue('avtor/'.$slug), $seededSlugs);
+            $slugFilter = $quotedSlugs === [] ? '' : ' and `slug` not in ('.implode(', ', $quotedSlugs).')';
+            $urlFilter = $quotedUrls === [] ? '' : ' and `url` not in ('.implode(', ', $quotedUrls).')';
 
-            DB::table('seo_data')
-                ->where('seoable_type', AuthorSubsection::class)
-                ->whereNotIn('url', array_map(fn (string $slug) => 'avtor/'.$slug, $seededSlugs))
-                ->delete();
+            DB::unprepared("delete from `author_subsections` where `author_section_id` in ({$sectionIdsSql}){$slugFilter}");
+            $seoTypeChars = implode(', ', array_map('ord', str_split(AuthorSubsection::class)));
+            DB::unprepared('delete from `seo_data` where `seoable_type` = CHAR('.$seoTypeChars.')'.$urlFilter);
         });
+    }
+
+    protected function quoteSqlValue(string $value): string
+    {
+        return "'".str_replace("'", "''", $value)."'";
     }
 
     protected function executeWithReprepareRetry(Closure $callback): void
