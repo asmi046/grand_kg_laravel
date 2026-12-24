@@ -57,13 +57,14 @@ button,
 
     &.button-icon {
         flex: 0 0 auto;
-        width: 48px;
-        min-height: 48px;
+        width: 35px;
+        height: 35px;
+        min-height: 35px;
         padding: 0;
 
         .sprite_icon {
-            width: 22px;
-            height: 22px;
+            width: 16px;
+            height: 16px;
         }
     }
 }

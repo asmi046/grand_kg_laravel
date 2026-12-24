@@ -208,5 +208,12 @@
             grid-template-columns: 1fr;
             gap: 40px;
         }
+
+        .brand-character .brand-character-polaroid {
+            --polaroid-width: 224px;
+            --polaroid-shift: 0px;
+
+            margin: 0 auto;
+        }
     }
 }
