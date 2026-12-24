@@ -28,6 +28,8 @@ class DatabaseSeeder extends Seeder
             AuthorSubsectionSeeder::class,
             CompanySeeder::class,
             LegalCaseSeeder::class,
+            HomeBlockSeeder::class,
+            PageBlockSeeder::class,
         ]);
 
     }

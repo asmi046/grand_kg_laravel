@@ -9,11 +9,11 @@
 @section('description', $description)
 
 @section('main')
-    <x-hero />
-    <x-advantages />
-    <x-about />
+    <x-hero :block="$blocks['hero'] ?? null" />
+    <x-advantages :block="$blocks['advantages'] ?? null" />
+    <x-about :block="$blocks['about'] ?? null" />
     <x-services />
     <x-cases />
-    <x-services-cta />
+    <x-services-cta :block="$blocks['cta'] ?? null" />
 @endsection
 

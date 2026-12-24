@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\MoonShine\Resources\HomeBlock\HomeBlockResource;
 use App\MoonShine\Resources\LegalCase\LegalCaseResource;
 use App\MoonShine\Resources\MoonShineUser\MoonShineUserResource;
 use App\MoonShine\Resources\MoonShineUserRole\MoonShineUserRoleResource;
+use App\MoonShine\Resources\PageBlock\PageBlockResource;
 use Illuminate\Support\ServiceProvider;
 use MoonShine\Contracts\Core\DependencyInjection\CoreContract;
 use MoonShine\Laravel\DependencyInjection\MoonShineConfigurator;
@@ -23,6 +25,8 @@ class MoonShineServiceProvider extends ServiceProvider
                 MoonShineUserResource::class,
                 MoonShineUserRoleResource::class,
                 LegalCaseResource::class,
+                HomeBlockResource::class,
+                PageBlockResource::class,
             ])
             ->pages([
                 ...$core->getConfig()->getPages(),

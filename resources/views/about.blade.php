@@ -8,5 +8,5 @@
         </div>
     </section>
 
-    <x-about-section />
+    <x-about-section :block="$blocks['intro'] ?? null" />
 @endsection
