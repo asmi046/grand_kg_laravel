@@ -14,6 +14,10 @@ use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::redirect('/author', '/avtor', 301);
+Route::redirect('/en/author', '/en/avtor', 301);
+Route::redirect('/page/o-nas', '/about', 301);
+Route::redirect('/en/page/o-nas', '/en/about', 301);
 
 $publicRoutes = function (): void {
     Route::get('/', [IndexController::class, 'index'])->name('home');
@@ -25,7 +29,7 @@ $publicRoutes = function (): void {
     Route::get('/avtor/{section}/{subsection}', [AuthorRightsController::class, 'subsection'])->name('author-rights.subsection');
     Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
     Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
-    Route::get('/company/{company}', [CompanyController::class, 'show'])->name('company.show');
+    Route::get('/company/{company}', [CompanyController::class, 'show'])->middleware('throttle:30,1')->name('company.show');
     Route::get('/cases', [LegalCaseController::class, 'index'])->name('cases.index');
     Route::get('/cases/{slug}', [LegalCaseController::class, 'show'])->name('cases.show');
     Route::get('/page/{slug}', [PageController::class, 'index'])->name('page');

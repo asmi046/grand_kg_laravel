@@ -1,7 +1,7 @@
 @extends('layouts.all')
 
 @section('main')
-    <x-page-header title="{{ __('Прайс') }}" />
+    <x-page-header title="{{ __('Цены на юридические услуги') }}" />
     <section class="breadcrumbs_section">
         <div class="container">
             <x-breadcrumbs.main title="{{ __('Прайс') }}"></x-breadcrumbs.main>

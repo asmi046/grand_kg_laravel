@@ -26,6 +26,6 @@ class AppServiceProvider extends ServiceProvider
     {
         View::composer('components.breadcrumbs.main', BreadcrumbsComposer::class);
 
-        RateLimiter::for('site', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
+        RateLimiter::for('site', fn (Request $request) => Limit::perMinute(180)->by($request->ip()));
     }
 }

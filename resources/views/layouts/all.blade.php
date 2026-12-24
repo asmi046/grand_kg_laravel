@@ -5,11 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    @if (isset($og_img))
-        @header_seo_with_img($og_img)
-    @else
-        @header_seo
-    @endif
+    @header_seo_with_img($og_img ?? asset('img/og-grand-kg.webp'))
 
     <link rel="icon" type="image/png" href="{{ asset('/img/favicons/icon256.png') }}" sizes="256x256">
     <link rel="icon" type="image/png" href="{{ asset('/img/favicons/icon128.png') }}" sizes="128x128">
@@ -17,6 +13,8 @@
     <link rel="icon" type="image/png" href="{{ asset('/img/favicons/icon32.png') }}" sizes="32x32">
     <link rel="icon" type="image/png" href="{{ asset('/img/favicons/icon16.png') }}" sizes="16x16">
     <link rel="icon" type="image/svg" href="{{ asset('/img/favicons/fav.svg') }}" sizes="any">
+
+    <meta name="yandex-verification" content="256cbdc1d6a19137" />
 
     <meta name="_token" content="{{ csrf_token() }}">
 
@@ -55,7 +53,7 @@
                         }
                     }
                     k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r,
-                    a.parentNode.insertBefore(k, a)
+                        a.parentNode.insertBefore(k, a)
                 })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
 
                 ym(27844104, 'init', {
@@ -98,8 +96,10 @@
 
     <x-mobile-menu>
         <x-slot:header>
-            <a class="mm-menu__brand" href="{{ localized_route('home') }}" aria-label="{{ __('Грандъ — на главную') }}">
-                <img src="{{ asset('img/logo.svg') }}" alt="{{ __('Грандъ') }}" width="150" height="55" decoding="async" />
+            <a class="mm-menu__brand" href="{{ localized_route('home') }}"
+                aria-label="{{ __('Грандъ — на главную') }}">
+                <img src="{{ asset('img/logo.svg') }}" alt="{{ __('Грандъ') }}" width="150" height="55"
+                    decoding="async" />
             </a>
         </x-slot:header>
 
@@ -118,7 +118,8 @@
     </x-mobile-menu>
 
     <div class="modal_win" id="modal_app">
-        <cookies-warning privacy-policy-link="{{ localized_route('page', 'politika-v-oblasti-obrabotki-personalnyx-dannyx') }}"
+        <cookies-warning
+            privacy-policy-link="{{ localized_route('page', 'politika-v-oblasti-obrabotki-personalnyx-dannyx') }}"
             cookies-info-link="{{ localized_route('page', 'o-failax-cookie') }}"
             privacy-policy-accept-link="{{ localized_route('page', 'soglasie-na-obrabotku-personalnyx-dannyx') }}"></cookies-warning>
         <company-modal></company-modal>

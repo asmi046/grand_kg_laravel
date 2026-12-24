@@ -2,57 +2,43 @@
 
 namespace Database\Seeders;
 
-use App\Models\Page;
+use App\Models\Page\Page;
 use DB;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class PageSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $data = [
             [
                 'title' => 'Политика в области обработки персональных данных',
-                'slug' => Str::slug('Политика в области обработки персональных данных'),
+                'slug' => 'politika-v-oblasti-obrabotki-personalnyx-dannyx',
                 'description' => file_get_contents(public_path('page_text/policy.html')),
-                'seo_title' => 'Политика в области обработки персональных данных',
-                'seo_description' => 'Политика в области обработки персональных данных юридической компании в Курске.',
+                'seo_title' => 'Политика обработки персональных данных',
+                'seo_description' => 'Политика обработки персональных данных посетителей сайта КГ «ГрандЪ»: цели, основания, сроки и защита персональных данных.',
             ],
-
             [
                 'title' => 'Согласие на обработку персональных данных',
-                'slug' => Str::slug('Согласие на обработку персональных данных'),
+                'slug' => 'soglasie-na-obrabotku-personalnyx-dannyx',
                 'description' => file_get_contents(public_path('page_text/accept.html')),
                 'seo_title' => 'Согласие на обработку персональных данных',
-                'seo_description' => 'Согласие на обработку персональных данных юридической компании в Курске.',
+                'seo_description' => 'Согласие посетителя сайта КГ «ГрандЪ» на обработку персональных данных при отправке обращения или заявки.',
             ],
-
             [
-                'title' => 'О файлах Cookie',
-                'slug' => Str::slug('О файлах Cookie'),
-                'description' => file_get_contents(public_path('page_text/accept.html')),
-                'seo_title' => 'Подробнее о файлах cookie',
-                'seo_description' => 'Информация об использовании файлов cookie на сайте юридической компании.',
-            ],
-
-            [
-                'title' => 'О нас',
-                'slug' => Str::slug('О нас'),
+                'title' => 'Политика использования файлов cookie',
+                'slug' => 'o-failax-cookie',
                 'description' => file_get_contents(public_path('page_text/cookie.html')),
-                'seo_title' => 'О компании — юридическая фирма в Курске',
-                'seo_description' => 'Информация о юридической компании: опыт, команда, принципы работы и преимущества сотрудничества.',
+                'seo_title' => 'Политика использования файлов cookie',
+                'seo_description' => 'Информация об использовании технических и аналитических файлов cookie на сайте КГ «ГрандЪ» и о способах управления ими.',
             ],
-
             [
                 'title' => 'Согласие на публикацию отзывов на сайте',
-                'slug' => Str::slug('Согласие на публикацию отзывов на сайте'),
+                'slug' => 'soglasie-na-publikaciiu-otzyvov-na-saite',
                 'description' => file_get_contents(public_path('page_text/review.html')),
-                'seo_title' => 'Согласие на публикацию отзывов на сайте',
-                'seo_description' => 'Согласие на обработку персональных данных, разрешённых для распространения, и на публикацию отзыва на сайте.',
+                'seo_title' => 'Согласие на публикацию отзывов',
+                'seo_description' => 'Согласие на обработку и публикацию отзыва о юридических услугах КГ «ГрандЪ» на официальном сайте.',
             ],
         ];
 
@@ -90,5 +76,13 @@ class PageSeeder extends Seeder
                 ['seo_title', 'seo_description', 'page_title', 'seoable_id', 'seoable_type', 'updated_at']
             );
         }
+
+        DB::table('seo_data')->where('url', 'page/o-nas')->delete();
+        Page::query()->where('slug', 'o-nas')->delete();
+
+        foreach ($data as $item) {
+            Cache::forget('seo_i18n_'.md5('page/'.$item['slug']));
+        }
+        Cache::forget('seo_i18n_'.md5('page/o-nas'));
     }
 }

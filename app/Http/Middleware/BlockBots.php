@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class BlockBots
 {
-    private const BAD_UA = '/curl|wget|python|scrapy|httpclient|zgrab|libwww|java\/|go-http-client|masscan|nmap/i';
+    private const BAD_UA = '/scrapy|zgrab|masscan|nmap/i';
 
     private const BAD_PATHS = '#(^|/)(wp-|xmlrpc|index\.php|\.env|\.git|phpmyadmin|vendor/)#i';
 

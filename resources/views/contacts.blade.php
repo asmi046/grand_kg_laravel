@@ -60,7 +60,7 @@
                     </div>
                 </div>
                 <div class="contacts_map">
-                    <x-map.map-in-page name="Денталика" :geo="$contacts['geo']" :adres="$contacts['address']" :phone="$contacts['phone']"></x-map.map-in-page>
+                    <x-map.map-in-page :name="$contacts['company_name']" :geo="$contacts['geo']" :adres="$contacts['address']" :phone="$contacts['phone']"></x-map.map-in-page>
                 </div>
             </div>
         </div>

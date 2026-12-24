@@ -34,7 +34,9 @@ class EnglishContentSeeder extends Seeder
 
         $priceTranslations = array_values($core['price_offers']);
         foreach (PriceOffer::query()->orderBy('id')->get() as $index => $offer) {
-            if (isset($priceTranslations[$index])) {
+            if ($offer->title === 'Судебное представительство «под ключ» в арбитражном суде первой инстанции') {
+                $offer->forceFill(['title_en' => 'Turnkey representation in the first instance of arbitration court proceedings'])->save();
+            } elseif (isset($priceTranslations[$index])) {
                 $offer->forceFill(['title_en' => $priceTranslations[$index]])->save();
             }
         }
@@ -102,6 +104,8 @@ class EnglishContentSeeder extends Seeder
         foreach (Menu::query()->distinct()->pluck('menu_name') as $menuName) {
             Cache::forget('menu_'.$menuName);
         }
+
+        $this->call(SeoOptimizationSeeder::class);
     }
 
     private function seedSeo(array $core): void

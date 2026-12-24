@@ -23,7 +23,7 @@ class SeoServices
         $this->is_404 = (bool) request()->attributes->get('is_404', false);
         $this->basePath = $this->resolveBasePath();
         $this->seo_data = $this->get_data_by_url();
-        $this->og_img = $ogImg ?: asset('img/og_img_may.webp');
+        $this->og_img = $ogImg ?: asset('img/og-grand-kg.webp');
         $this->noindex = app()->getLocale() === 'en' && ! (bool) request()->attributes->get('translation_complete', true);
     }
 
@@ -53,9 +53,10 @@ class SeoServices
         }
 
         $escape = fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        $currentUrl = url()->current();
-        $ruUrl = $this->basePath === '' ? url('/') : url('/'.$this->basePath);
-        $enUrl = $this->basePath === '' ? url('/en') : url('/en/'.$this->basePath);
+        $origin = rtrim((string) config('app.url'), '/');
+        $ruUrl = $this->basePath === '' ? $origin : $origin.'/'.$this->basePath;
+        $enUrl = $this->basePath === '' ? $origin.'/en' : $origin.'/en/'.$this->basePath;
+        $currentUrl = $isEnglish ? $enUrl : $ruUrl;
 
         $result = '<title>'.$escape($seoTitle).'</title>'."\n\r";
         $result .= '<meta name="description" content="'.$escape($seoDescription).'">'."\n\r";
